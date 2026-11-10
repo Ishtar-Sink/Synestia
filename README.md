@@ -9,7 +9,7 @@ Faz parte do ecossistema [Ishtar Sink](https://github.com/Ishtar-Sink): código 
 ## Para quem é
 
 - **Estudo pessoal.** Você levanta o conteúdo do jeito que preferir (com IA, buscando fontes ou escrevendo à mão), importa num formato estruturado e estuda pelo celular ou pelo computador.
-- **Escolas e cursinhos populares.** A escola hospeda a própria instância e pode trocar o nome, o logo e a cor pelo backoffice, para aparecer para os alunos com a própria marca. Professores e voluntários publicam conteúdo, aplicam provas online ou lançam as notas das provas em papel, corrigem redações e veem quem está sumindo da turma.
+- **Escolas e cursinhos populares.** A escola hospeda a própria instância e pode trocar o nome, o logo e a cor pelo backoffice, para aparecer para os alunos com a própria marca. Professores e voluntários publicam conteúdo, aplicam provas online ou lançam as notas das provas em papel, corrigem redações, respondem às dúvidas no fórum da turma e veem quem está sumindo dela.
 
 ## O que ele faz
 

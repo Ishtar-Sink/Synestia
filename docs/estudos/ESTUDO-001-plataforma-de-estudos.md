@@ -24,7 +24,7 @@ usos com o mesmo software:
 
 A recomendação central é **um núcleo pequeno e opinativo**, não um LMS completo: conteúdo
 em passos, revisão espaçada, caderno de erros, simulados, redação e acompanhamento. Isso
-entra num servidor de binário único com SQLite e num aplicativo web que funciona offline no
+entra num servidor de binário único com PostgreSQL e num aplicativo web que funciona offline no
 celular. O formato de pacote de conteúdo é aberto e versionado, e é o mesmo que a IA gera,
 que uma escola exporta e que outra importa.
 
@@ -80,12 +80,23 @@ Decididas com o Victor em 2026-11-10:
 | Compartilhamento | Uma instância exporta conteúdo (banco de questões, aulas) em arquivo, e outra importa |
 | Marca | White label: Synestia é o padrão, e cada instância configura o próprio nome e a própria identidade pelo backoffice |
 
+Decididas com o Victor em 2026-11-10, na inicialização do harness (regras em `vostok/rules/project/`):
+
+| Tema | Decisão |
+|---|---|
+| Banco de dados | PostgreSQL, e não SQLite: o sistema é robusto o bastante para pedir um banco completo. A autohospedagem fica simples com um `docker-compose` de referência |
+| Cadastro | Toda instância tem cadastro, inclusive a pessoal, onde o primeiro acesso cria a conta de administração. A conta é sempre local à instância |
+| Fórum | Entra no escopo. A fase em que entra fica para a spec |
+| Componentes e tema | Vêm da Vega (`Ishtar-Sink/Vega`). O que faltar e fizer sentido para mais de um produto é pedido para inclusão na Vega |
+| Internacionalização | Todas as mensagens vêm de arquivos de tradução, com i18next e `pt-br` como padrão |
+| Segurança e privacidade | Reforçadas além do levantado neste estudo: 2FA, bloqueio progressivo, criptografia em repouso dos dados sensíveis, auditoria de acesso e exportação e exclusão pelo próprio usuário |
+
 ## Um software, dois modos
 
 A mesma instalação atende os dois usos. O que muda é a configuração inicial:
 
 - **Instância pessoal.** Um único usuário, que é ao mesmo tempo administrador, autor e aluno.
-  Não há turmas nem convites. É o modo da primeira fase.
+  Ele se cadastra no primeiro acesso. Não há turmas nem convites. É o modo da primeira fase.
 - **Instância escolar.** Papéis separados:
   - **administração:** configura a instância, faz backups e gerencia contas;
   - **coordenação:** cria turmas e acompanha todas elas;
@@ -96,10 +107,11 @@ A mesma instalação atende os dois usos. O que muda é a configuração inicial
 rotatividade de voluntários é uma dor recorrente, e um material preso à conta de um
 professor que saiu se perde.
 
-A convenção do Ishtar Sink diz "sem conta obrigatória". No modo pessoal isso vale: não há
-cadastro, só a senha da instância. No modo escolar a conta de aluno existe porque é a escola
-que precisa dela para acompanhar, e não porque o projeto exige. A conta é sempre local à
-instância e nunca passa por um serviço da organização.
+A convenção do Ishtar Sink diz "sem conta obrigatória", no sentido de nenhuma conta na
+organização. Toda instância do Synestia tem cadastro, inclusive a pessoal, para proteger os
+dados de estudo com senha forte, 2FA e sessões revogáveis. No modo escolar a conta de aluno
+também serve à escola, que precisa dela para acompanhar. A conta é sempre local à instância e
+nunca passa por um serviço da organização.
 
 ## White label
 
@@ -122,18 +134,17 @@ Regras:
   paleta do Ishtar Sink. Assim, a marca de uma escola não deixa a interface ilegível.
 - **Só a camada de marca muda.** Fundos, estados (sucesso, aviso, erro), raios, espaços e
   tipografia continuam os do ecossistema. A troca acontece em tempo de execução, por
-  variáveis CSS que sobrescrevem os tokens de marca do `packages/theme`.
+  variáveis CSS que sobrescrevem os tokens de marca, pela API de tema da Vega.
 - **O link para o código-fonte não pode ser removido.** A AGPL exige que quem usa pela rede
   tenha acesso ao código da versão em uso, e isso continua valendo com a marca trocada. O
   crédito "feito com Synestia" fica ligado por padrão, mas é opcional.
 - **Pacotes exportados não carregam a marca da instância**, só o conteúdo. Uma escola que
   importa material de outra não herda o nome dela.
 
-**Ponto para o ecossistema:** a convenção do Ishtar Sink diz que todo produto usa a mesma
-paleta. O white label não muda isso para o Synestia em si, que continua na paleta padrão,
-mas abre uma exceção para a instância de um terceiro. Se a exceção for aprovada, ela deve
-ser registrada no `Ishtar-Sink/.github` como regra para qualquer produto que venha a ter
-white label.
+**Registro no ecossistema:** as regras de white label foram registradas no
+`Ishtar-Sink/.github` em 2026-11-10, para valer em qualquer produto que venha a oferecê-lo.
+No mesmo dia, as diretrizes passaram a permitir paleta própria por produto, com o tema vindo
+da Vega. O Synestia continua no tema padrão do Ishtar Sink.
 
 ## Modelo de conteúdo
 
@@ -212,9 +223,11 @@ O que a instância escolar precisa, em ordem de valor para um cursinho popular:
    Evasão é uma das dores mais relatadas em cursinhos populares, e ver cedo quem está
    sumindo é algo que planilha e WhatsApp não fazem bem.
 6. **Trabalhos** com entrega de arquivo e prazo.
+7. **Fórum** da turma, para dúvidas que ficam registradas e ajudam as próximas turmas. Entrou
+   no escopo em 2026-11-10; a fase é decidida na spec.
 
 O que **fica de fora**, para o escopo não explodir: chat e mensagens (o WhatsApp já resolve),
-fórum, videoconferência, SCORM e LTI, calendário próprio, sistema de plugins e notas
+videoconferência, SCORM e LTI, calendário próprio, sistema de plugins e notas
 ponderadas complexas. Moodle e Canvas levaram mais de uma década para chegar onde estão, e
 tentar paridade com eles mata o projeto.
 
@@ -265,12 +278,14 @@ arquitetura, mas com sincronização de um usuário só (ver [Fases e prazo](#fa
 Seguir o que o ecossistema já usa no Flare e no Nebula, em vez da stack Python sugerida no
 documento original:
 
-- **Servidor em Rust** (axum, sqlx), compilado num **binário único**, com **SQLite** como
-  padrão e migrações automáticas. É o que um voluntário consegue manter: instalar, atualizar
-  e fazer backup sem conhecer o sistema por dentro.
+- **Servidor em Rust** (axum, sqlx), compilado num **binário único** que entrega o
+  aplicativo, com **PostgreSQL** e migrações automáticas. Um `docker-compose` de referência
+  sobe o app e o banco juntos. É o que um voluntário consegue manter: instalar, atualizar e
+  fazer backup sem conhecer o sistema por dentro.
 - **Aplicativo web em React, Vite e TypeScript**, como PWA, com banco local no navegador
   (IndexedDB) para o modo offline.
-- **`packages/theme`** com os tokens do Ishtar Sink, importados e não copiados.
+- **Componentes e tema da Vega** (`@ishtar-sink/vega`), importados e não copiados.
+- **Internacionalização com i18next**, com todas as mensagens em arquivos de tradução.
 - **`ts-fsrs`** no aplicativo, para que a revisão funcione offline.
 - **Schema do pacote** publicado no repositório, usado pelo validador da importação e
   pelas skills de IA.
@@ -285,6 +300,10 @@ documento original:
 Alternativa considerada: **Python com FastAPI**, como no documento. É mais rápido de escrever
 para quem já domina Python, mas não resolve o offline (o aplicativo continua em JavaScript),
 distribui pior que um binário e não reaproveita nada do Flare.
+
+Alternativa descartada em 2026-11-10: **SQLite**, que era a recomendação inicial deste estudo.
+Suportar SQLite e PostgreSQL ao mesmo tempo dobraria as migrações e os testes, e o `sqlx`
+perderia a checagem das queries na compilação. O PostgreSQL ficou como banco único.
 
 ## LGPD e ECA Digital
 
@@ -357,7 +376,7 @@ pronto **antes** dos últimos dias de estudo, então o prazo realista para a pri
 
 **Fase 1: pessoal, até ~22/11**
 
-- Instância pessoal: um usuário, sem turmas e sem papéis.
+- Instância pessoal: um usuário com cadastro, sem turmas e sem papéis.
 - Importação do pacote no formato canônico, com o schema e a primeira skill de IA.
 - Lições em passos, questões com as três dicas, cartões com FSRS e caderno de erros.
 - Missão do dia e contagem regressiva.
@@ -396,7 +415,7 @@ versão web no computador até a prova.
 | Risco | Mitigação |
 |---|---|
 | Escopo de LMS que explode | Núcleo opinativo e lista explícita do que fica de fora |
-| Servidor abandonado quando o voluntário técnico sai | Binário único, SQLite, migrações automáticas, backup com um comando e aviso visível |
+| Servidor abandonado quando o voluntário técnico sai | Binário único com `docker-compose` de referência, migrações automáticas, backup com um comando e aviso visível |
 | Celular sem dados | Offline-first, telas leves, sem vídeo embutido |
 | Gabarito errado gerado por IA | Validação por schema, campo de procedência e marca de "não revisado" visível |
 | Direitos autorais de questões | Nenhum banco embutido, fonte e licença por item, remoção a pedido |
