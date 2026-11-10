@@ -1,0 +1,28 @@
+id: TASK-16
+spec: SPEC-001
+title: "Lição em passos"
+description: "`LessonStep` com os 8 blocos, perguntas intermediárias, resumo dos passos e retomada."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-10, TASK-17, TASK-18]
+closes_after: []
+wave: 6
+covers: [RF-20, RF-29, RF-30, RF-31, RF-32, CT-14, CT-17, CT-18]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 8bb1851ff10b3b708c04107bc0906bf9910ad1948b07c28569d5e8cc88849717
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 8bb1851ff10b3b708c04107bc0906bf9910ad1948b07c28569d5e8cc88849717
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: bf293e347da7231cee447a3f1f94a758f6be9327adb772ded8f2f58578c0713d
+verification_hash: d9fa1c815670e295b78dee52e1fb269c39b43ce47e1ac8bcb128d664affefcae
+criteria_hash: 1e635c946491e4efd0a5eb3cc68d51f81c1f24bbd1f7a33d614e0fc95f8cfdbb
+state_hash: a393b0ec5474dbcb40cd52dfe39f6d2915d1bd726386bc2937d129b423d11ed3

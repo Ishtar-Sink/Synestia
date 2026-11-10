@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Coloca o Synestia no ar no servidor pessoal, no endereço seguro `https://synestia.local`, do mesmo jeito que o player Nebula já funciona, e deixa um guia passo a passo para subir, atualizar, fazer backup e restaurar. Com isso, o estudo para a prova passa a ser feito pelo navegador do computador, sem depender de uma máquina de desenvolvimento ligada. É uma tarefa padrão, de risco baixo, com cuidado para não afetar o Nebula. É fechada depois das Configurações, quando a plataforma estiver completa.

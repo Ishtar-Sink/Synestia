@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Entrega a lição em passos, o coração do estudo: um passo por vez, com exemplo do cotidiano, conta armada, fórmula, armadilha, imagem ou tabela, perguntas no meio do caminho e o "Agora você" no fim. Uma pergunta errada mostra o porquê e deixa a pessoa rever o passo ou seguir, sem tom de fracasso, e os passos feitos ficam visíveis acima. O progresso é salvo a cada passo, e a lição reabre de onde parou. Perfil de execução padrão, risco médio por reunir conta armada, fórmulas e a API de estudo. Faz parte do núcleo que precisa estar pronto até 18/11.

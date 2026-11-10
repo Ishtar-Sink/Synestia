@@ -1,0 +1,28 @@
+id: TASK-06
+spec: SPEC-001
+title: "Contexto de identidade"
+description: "Primeiro acesso, 2FA obrigatório, login, bloqueio progressivo, sessões, inatividade, data-alvo, exportação e exclusão dos dados."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-04]
+closes_after: []
+wave: 3
+covers: [RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-08, RF-09, CT-01, CT-02, CT-03, CT-04, CT-05, CT-06, CT-07, CB-01, CB-02]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 5fcb8c96591f6d4f799e6e82aa32c74bc28ea8b230e0d3b7f0afae5d153a12b9
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 5fcb8c96591f6d4f799e6e82aa32c74bc28ea8b230e0d3b7f0afae5d153a12b9
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: cf9303d2322fab40b95d693a3bd9d05a1d8208d088b6248d29c06b7cf45b259e
+verification_hash: d30444087ffebca862dd5b2444bfbfd0f14945fcfa44d873542e4d67edd3864c
+criteria_hash: 2e42769c30dda768b2599fb59bc5d66a1bc064193e4b06a0f31b3d1ddc192736
+state_hash: 8210b30643a2669c5fc43470fdab8deafbf9aff22e06260b48853b76ce194743

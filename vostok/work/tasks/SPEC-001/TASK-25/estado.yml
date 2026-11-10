@@ -1,0 +1,28 @@
+id: TASK-25
+spec: SPEC-001
+title: "Configurações"
+description: "Texto, tema, bloqueio, sessões, exportação e exclusão dos dados, importação e aviso de backup."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-06, TASK-09, TASK-14]
+closes_after: []
+wave: 6
+covers: [RF-05, RF-07, RF-08, RF-64, RF-65, CT-35]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 5455d7080b18771df8656da7495e57579e838468be6d2aec00fc59f39ea96e4a
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 5455d7080b18771df8656da7495e57579e838468be6d2aec00fc59f39ea96e4a
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: d0ba97546b38c939d984454e11660043819a26b9933b059cf3c368c74b2fdcdf
+verification_hash: 40c10082bc3a7fe418a1c6c3c1c1b6601f749d4a29763ffc1564749f360e669b
+criteria_hash: 8b4a4ee6902916c592b20d16357f4c98baf4951ec39983ff1c57a718a07059ef
+state_hash: 92d71159ccdbb9b724989670c505d89270eeea142a5f6b6c66ce87b1217a3293

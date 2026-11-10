@@ -1,0 +1,28 @@
+id: TASK-07
+spec: SPEC-001
+title: "Telas de primeiro acesso"
+description: "Cadastro, configuração do TOTP, login e data-alvo no app."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05, TASK-06]
+closes_after: []
+wave: 4
+covers: [RF-01, RF-02, RF-03, RF-09, CT-08]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 782829e99af1580f161f1cb8ab9902e56f9f833494a5d322a0425890ed445742
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 782829e99af1580f161f1cb8ab9902e56f9f833494a5d322a0425890ed445742
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 9839763203499145ecabc3cc06b737a7ada8e071fecedec1f1a0bae73d8ffac6
+verification_hash: 923cb3cc98d2455e98b1f9e1028027095a93af3563925657a2d43f8ad8655b08
+criteria_hash: ba6a0d4f679854020196956856f77282244007d9f768997a58ebe8ea877b1bc6
+state_hash: b763832ec03d84c3a17f4a6b4240cd0abcddd449d07f72242cc26af2144e2a31

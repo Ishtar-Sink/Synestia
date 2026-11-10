@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Mostra a conta armada como no papel, um algarismo por vez, com a frase de cada passo para quem usa leitor de tela e a tabuada aberta só quando a pessoa pede. Cria a tela "Treinar contas", em que a pessoa digita qualquer conta e segue os passos, e que explica com calma a divisão por zero. É a peça mais característica do produto para quem trava em matemática elementar. Perfil de execução padrão, risco baixo: o cálculo vem pronto do motor. Destrava a lição em passos, que usa a conta armada.

@@ -1,0 +1,28 @@
+id: TASK-22
+spec: SPEC-001
+title: "Tela Hoje"
+description: "`TargetCountdown` com o `Countdown` da Vega, `DailyMission` e continuar de onde parou."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05, TASK-10, TASK-11]
+closes_after: []
+wave: 7
+covers: [RF-21, RF-22, RF-23, RF-24, RF-25, RF-26, CT-08, CT-14, CT-15]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 534de107443dd695dae6343131d27070cdbd7b7e34d5c605da26c475438e5f6b
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 534de107443dd695dae6343131d27070cdbd7b7e34d5c605da26c475438e5f6b
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: d9e392cb1eb82e1aa5ea60a440c6c9756dc93baecb0b2a74b37f577ad4e25cca
+verification_hash: 7d0e41bcbcda57bf3d121c4d01b8fd1619a601ded01d64416d3a6a91ba0d444b
+criteria_hash: bf227d5154b26fee45d178fa5639d26794179a1051dc76cd5d86de1f9cb4a618
+state_hash: f89bb48cd91a043b8f244f0aa36ad8cdeaa089919322faf20b08a5647fbd26c9

@@ -1,0 +1,28 @@
+id: TASK-03
+spec: SPEC-001
+title: "Motor da conta armada"
+description: "`planSteps` para divisão, multiplicação, soma e subtração, com vírgula, zero intermediário e dízima em 2 casas."
+profile: julgamento
+persona: desenvolvedor
+depends_on: [TASK-05]
+closes_after: []
+wave: 3
+covers: [RF-33, RF-34, CT-19, CT-20, CB-06, CB-07, CB-08, CB-10]
+type: historia
+labels: [SPEC-001, julgamento]
+status: approved
+content_hash: 419b69f4056c2b06609aeb397640029741944c64f093bee61f39eea920590888
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 419b69f4056c2b06609aeb397640029741944c64f093bee61f39eea920590888
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 02c51d0e6932a36fa5b96402627f63e7aa54fcc42eda5b25aee2acffb7ddc33c
+verification_hash: 11cb9ff4efcee82c5db40b1367601a2848baf803918cdeda823afbd7423d22e1
+criteria_hash: c1624d3d6443bd154e5cd6322b95d717ac3ab3fd49dc63be1a7a7127e202028b
+state_hash: 1ad487f9c1f7f7aca15a4278e3f1d8d638d6d7e110adcead0ba9dc09eb5f0c23

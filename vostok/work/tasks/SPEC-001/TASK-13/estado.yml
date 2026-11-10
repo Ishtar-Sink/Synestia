@@ -1,0 +1,28 @@
+id: TASK-13
+spec: SPEC-001
+title: "Contexto de redação"
+description: "Rascunhos de redação por proposta, salvos no servidor."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-06, TASK-08]
+closes_after: []
+wave: 5
+covers: [RF-63]
+type: tarefa
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 5c0dac81e8ec64b9a2efbdd2147745cbdfbd36aa29407e28db19dc32cfed4f3a
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 5c0dac81e8ec64b9a2efbdd2147745cbdfbd36aa29407e28db19dc32cfed4f3a
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: eb3184223e963ce4902bdb1275eb81b26b0040dc6329b1728b2653a794ac0d3c
+verification_hash: 52935e5c83ef2664683ab048018c4645dbfa499ae8dbbd8d48afac6586710a9a
+criteria_hash: 2c3eda4544fc044162ac42e8593fd091c054d6e4f44f69ef2c693120e451fcba
+state_hash: 9a9288084a140d3f5a4084962af3daaccf1f376ef6923a493a13f53f32c309ab

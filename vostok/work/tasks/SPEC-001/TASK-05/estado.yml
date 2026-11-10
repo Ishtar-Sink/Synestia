@@ -1,0 +1,28 @@
+id: TASK-05
+spec: SPEC-001
+title: "Base do app web"
+description: "App React com a Vega 0.3.0, `AppShell`, menu da conta, `FocusLayout`, estados de tela, rodapé com o código-fonte e i18n."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-01]
+closes_after: []
+wave: 2
+covers: [RF-16, RF-17, RF-18, RF-19, RF-67, RF-68, CT-12, CT-13, CT-37, CB-16]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 9e890ec2ba2983d544b811e607b9256e741bc2c93350b4f8d31b6db905deb286
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 9e890ec2ba2983d544b811e607b9256e741bc2c93350b4f8d31b6db905deb286
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 403a8c8dd7556f44665ec0f79198a13cc497a7ceb8f9ff92bc15c44e55233489
+verification_hash: 2e128611d329a371e5652badeb375f65def2f728dc6509cf5eebe100d36d8f4b
+criteria_hash: dc5f14af2dc9ccad0b3ce9701aa3ef98effe6d3cc8c89982d2e9186a097c29cf
+state_hash: f5210b4f56d4d27dc87fd7bcd9e5f3f03dceaaf4d474350df8f03cde02e237b3

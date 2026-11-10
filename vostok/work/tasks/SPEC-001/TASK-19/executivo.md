@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Entrega a tela da questão como a pessoa precisa para destravar: três dicas em ordem (o que a questão pede, qual conta resolve e a resolução linha por linha, com um "por quê?" em cada linha), retorno sem tom de fracasso e a pergunta "onde você travou?", que alimenta o caderno de erros. Mostra sempre a fonte e o ano, e marca a questão gerada por IA ainda não revisada. Perfil de execução padrão, risco médio por depender dos nomes da API de estudo. Destrava o caderno de erros e as telas do simulado.

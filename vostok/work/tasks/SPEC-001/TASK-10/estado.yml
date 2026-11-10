@@ -1,0 +1,28 @@
+id: TASK-10
+spec: SPEC-001
+title: "Contexto de estudo"
+description: "Progresso das lições, respostas, caderno de erros com 1, 3 e 7 dias, domínio em faixas e missão do dia."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-06, TASK-08]
+closes_after: []
+wave: 5
+covers: [RF-20, RF-22, RF-23, RF-24, RF-25, RF-27, RF-45, RF-46, CT-16, CT-27]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 063792db6f9bf98a1e0c6fbb8dc637bf6154c7643a7f4b633d6db92ce55f565b
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 063792db6f9bf98a1e0c6fbb8dc637bf6154c7643a7f4b633d6db92ce55f565b
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 07e6b3fbb3d509e37013e740885bb002648bcda1929f09a55f7d8285971543a8
+verification_hash: 4ce4b118f2e898e0e4a809c3249f0f3075d4dfe624ef28adcee2e67532feab4c
+criteria_hash: dd2073eb6421dd336ab375ee23d65e4bdaba4dcd0202f52409dfd2aa1f31ab92
+state_hash: 48e03365246798c8161477294bcc934ce4f9cf500295b66d2674ffd2cb085ccd

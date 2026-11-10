@@ -1,0 +1,29 @@
+id: TASK-14
+spec: SPEC-001
+title: "Contexto de administração"
+description: "Comandos `backup` e `restore` e o estado do último backup."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-04, TASK-06]
+closes_after: []
+wave: 4
+covers: [RF-65, RF-66, CT-36, CB-18]
+type: tarefa
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 7f9c323a60638670aceabd883723e66f5b5b9b2740b48a7ea5874f20572bae12
+adjustments: 1
+adjusted_at: 2026-11-10T23:40:59Z
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 7f9c323a60638670aceabd883723e66f5b5b9b2740b48a7ea5874f20572bae12
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: f443e59b7ee06edb0e47aee856e7d0a6eb92206ee5705aa45db46428f2323235
+verification_hash: 3cd045e3386eac5db49c2479d697e05d6af3c136e75aae2f1d505f00c57bbbc2
+criteria_hash: c8721366fe65cfd7e5126d533eacf888f43fb18b723d8ed79a4a4f6fcc0391f9
+state_hash: 9d00e00a1c278f8ff44d244f54fbaea93aa1b4f5bb5edd40e39fafb56d4d776d
+updated_at: 2026-11-10T23:40:59Z

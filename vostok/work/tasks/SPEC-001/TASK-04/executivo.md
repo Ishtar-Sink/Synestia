@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Cria a base do servidor do Synestia: o programa que sobe a plataforma, aplica as atualizações do banco, entrega o aplicativo e protege toda resposta com os cabeçalhos de segurança e contra requisições forjadas. Inclui a imagem Docker e o arquivo de subida com o banco, prontos para o servidor pessoal. É uma tarefa de implementação padrão, de risco baixo. Destrava todos os contextos do servidor (conta, conteúdo, estudo, revisão, simulados, redação e administração) e o guia de implantação.

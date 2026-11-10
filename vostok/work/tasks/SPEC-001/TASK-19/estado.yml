@@ -1,0 +1,28 @@
+id: TASK-19
+spec: SPEC-001
+title: "Questão com as três dicas"
+description: "`QuestionView`, `HintLadder`, `WorkedSolution` e `MistakeReasonPicker`."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-10, TASK-18]
+closes_after: []
+wave: 6
+covers: [RF-39, RF-40, RF-41, RF-42, RF-43, RF-44, RF-45, CT-24, CT-25, CT-26, CB-13, CB-14]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 5bf2b7b077f81c5e71de29323929651d49a0fbeddb2a7c76253f4621ea20ce78
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 5bf2b7b077f81c5e71de29323929651d49a0fbeddb2a7c76253f4621ea20ce78
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 8f086245e409b03e0a21c1b4c2c1ccd15abffeb9bac886551fe1643974e5be6e
+verification_hash: bba789ab47b74664884a72ec06072a1cf5079cd8a3281681c1835ea45698ee1a
+criteria_hash: f9e720770c4e4ed92575999f06272e5af765674e85d49f85fb1dd463c6ab760a
+state_hash: f6d5c50a452d2dc7b9bd74d0a24348951f7c65e42ca9369d8d17d6f6b35f1de7

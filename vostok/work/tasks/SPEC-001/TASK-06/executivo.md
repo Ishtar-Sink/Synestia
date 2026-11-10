@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Cria a conta pessoal e a proteção de acesso: o primeiro acesso, o 2FA obrigatório, o login com bloqueio contra tentativas repetidas, as sessões que expiram sozinhas e a data da prova. Também entrega a exportação e a exclusão dos próprios dados, como pede a LGPD. É uma tarefa de implementação padrão, de risco médio, porque toda a segurança da instância passa por ela. Destrava as telas de primeiro acesso e de Configurações e todos os contextos de estudo, que dependem da conta autenticada.

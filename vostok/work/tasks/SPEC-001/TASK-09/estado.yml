@@ -1,0 +1,28 @@
+id: TASK-09
+spec: SPEC-001
+title: "Tela de importação"
+description: "Upload, progresso por etapa, resumo e lista de erros do pacote (`ImportReport`)."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05, TASK-08]
+closes_after: []
+wave: 5
+covers: [RF-11, RF-12]
+type: historia
+labels: [SPEC-001, padrao]
+status: approved
+content_hash: 8591a8488575cbab0422a8a96916597baa600e84fbd919fa07c930cb1fe1b9ff
+adjustments: 0
+adjusted_at: null
+approved_at: 2026-11-10T23:41:03Z
+approved_hash: 8591a8488575cbab0422a8a96916597baa600e84fbd919fa07c930cb1fe1b9ff
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 95c962635ab0835cd935c580a7d6a9985a2244fa5cd1c960183a49b55d926a4a
+verification_hash: 3aa31c9d0605f81a130611f7a650ab67396ce903ea0fd7cc45f539b223a0de60
+criteria_hash: 20249d4f4f9d56b528c4715b56ed0580a025cbf6434c1140454ad49bd2c18c67
+state_hash: ad19df211d1f357ae77f8f679e4ca8c35fe8c7e41a26bffea185bb8ca7a3f3e3

@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+Entrega o caderno de erros: as questões em que a pessoa travou, agrupadas pelo motivo (não entendi o enunciado, não sabia qual conta fazer, errei a conta, me distraí, chutei) e pelo tópico, com o dia em que cada uma volta e o que já foi superado, para o progresso ficar visível. "Refazer agora" abre a questão começando pela dica certa para aquele motivo. O caderno fica numa aba da área Revisar, ao lado dos cartões do dia, como no protótipo. Perfil de execução padrão, risco baixo: os dados e o agendamento vêm prontos do servidor. Fecha o ciclo do erro como parte do aprendizado e depende das telas da questão e da revisão de cartões.
