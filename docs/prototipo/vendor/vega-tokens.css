@@ -1,4 +1,4 @@
-/* Cópia de @ishtar-sink/vega 0.1.0, src/theme/tokens.css (commit a56d199). Só para o protótipo estático: o app importa a Vega. */
+/* Cópia de @ishtar-sink/vega 0.2.0, src/theme/tokens.css (commit 0f3c93c; igual à 0.1.0). Só para o protótipo estático: o app importa a Vega. */
 /* Espelho de tokens.ts, a fonte única dos valores do tema Ishtar Sink (DEC-001); o teste tokens.test.ts confere que os dois têm os mesmos valores. */
 
 :root,
