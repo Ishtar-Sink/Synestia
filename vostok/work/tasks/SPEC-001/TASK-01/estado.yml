@@ -10,7 +10,7 @@ wave: 1
 covers: []
 type: tarefa
 labels: [SPEC-001, padrao]
-status: approved
+status: executed
 content_hash: d911a369585018be27b92a27848f13ce6a2abacf2fc54e7cf74107de40b51005
 adjustments: 0
 adjusted_at: null
@@ -25,4 +25,7 @@ waiting_reason: null
 execution_hash: c443e9f7cf471910586236f437964cea16ab37271f754d3c9d147eed80e1d8bd
 verification_hash: d13985653b09b70f681751269c9c9c49060e36fdd200b05eb5b219aeb2842e90
 criteria_hash: 0e294c9f014661d32fab90c8a84b4c6be52c4f3d524876cab7bce713815ea43d
-state_hash: d8f320758abc775d6c5d3961ef6cd9d69367d6c293b09d3df3efd4d1a261f661
+state_hash: df5218eb425df9070e94ea36392f93e92e67e4f9f7dd4414ff51c81101993877
+model: claude-opus-5-5
+executive_hash: 54fc59404767b82369f8fb7ae4499fd55a4807d869b4233fc6abd19bf4304b2a
+technical_hash: adcc04e9cd9b2fd53f4d0a8699e28c555d66f264e6e82c40295e294c3e58d9b8

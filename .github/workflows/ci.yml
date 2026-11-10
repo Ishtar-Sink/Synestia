@@ -1,0 +1,47 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        if: hashFiles('apps/server/Cargo.toml') != ''
+        with:
+          components: rustfmt, clippy
+      - uses: taiki-e/install-action@cargo-deny
+        if: hashFiles('apps/server/Cargo.toml') != ''
+      - name: Formatação
+        if: hashFiles('apps/server/Cargo.toml') != ''
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        if: hashFiles('apps/server/Cargo.toml') != ''
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Testes
+        if: hashFiles('apps/server/Cargo.toml') != ''
+        run: cargo test --workspace
+      - name: Auditoria
+        if: hashFiles('apps/server/Cargo.toml') != ''
+        run: cargo deny check
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Instalação
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Tipos
+        run: pnpm typecheck
+      - name: Testes
+        run: pnpm test
+      - name: Auditoria
+        run: pnpm audit --audit-level high
