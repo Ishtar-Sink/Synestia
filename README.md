@@ -1,32 +1,33 @@
 # Synestia
 
-Ferramenta de estudos com tutor, que roda na sua máquina. Você escolhe um tema, novo ou esquecido há anos, e aprende em passos pequenos: o tutor pergunta em vez de entregar a resposta pronta, não pula a conta intermediária e acompanha o que já ficou firme e o que ainda precisa voltar.
+Plataforma de estudos que você hospeda: sozinho, para o próprio estudo, ou numa escola, para os alunos dela. Você escolhe um tema, novo ou esquecido há anos, e aprende em passos pequenos, com perguntas em vez de respostas prontas, revisão do que errou e acompanhamento do que já ficou firme.
 
-Faz parte do ecossistema [Ishtar Sink](https://github.com/Ishtar-Sink): código aberto (AGPL-3.0), pensado para autohospedagem, sem conta, sem plano pago e sem telemetria. O seu progresso fica em arquivos JSON e Markdown na sua pasta, legíveis e editáveis.
+Faz parte do ecossistema [Ishtar Sink](https://github.com/Ishtar-Sink): código aberto (AGPL-3.0), pensado para autohospedagem, sem conta na organização, sem plano pago e sem telemetria. Os dados ficam na sua instância e saem dela num formato aberto.
 
-> **Em desenvolvimento.** Este repositório ainda não tem código. O que está descrito abaixo é o que a ferramenta deve fazer.
+> **Em desenvolvimento.** Este repositório ainda não tem código. O escopo está no [ESTUDO-001](docs/estudos/ESTUDO-001-plataforma-de-estudos.md).
+
+## Para quem é
+
+- **Estudo pessoal.** Você levanta o conteúdo do jeito que preferir (com IA, buscando fontes ou escrevendo à mão), importa num formato estruturado e estuda pelo celular ou pelo computador.
+- **Escolas e cursinhos populares.** A escola hospeda a própria instância e pode trocar o nome, o logo e a cor pelo backoffice, para aparecer para os alunos com a própria marca. Professores e voluntários publicam conteúdo, aplicam provas online ou lançam as notas das provas em papel, corrigem redações e veem quem está sumindo da turma.
 
 ## O que ele faz
 
-- **Tutor socrático.** Cada problema é quebrado em perguntas curtas: o que está sendo pedido, em linguagem do dia a dia; qual é o passo de base; e a sua tentativa no primeiro passo, com ajuda se você travar. A resposta final vem por último.
-- **Sem pular etapas.** Nenhuma explicação supõe que você já sabe fazer o passo do meio. Se a solução depende de algo mais básico, o tutor desce até lá e mostra como se faz.
-- **Ajuda em níveis antes do gabarito.** Toda questão tem três dicas, em ordem: traduzir o enunciado, mostrar qual é a base que resolve e, por fim, a resolução linha por linha.
-- **Caderno de erros.** Onde você travou fica registrado com o motivo, para que o mesmo tropeço não passe despercebido.
-- **Revisão espaçada.** O que você errou volta depois de 1, 3 e 7 dias, até fixar.
-- **Missão do dia e contagem regressiva** quando o estudo tem uma data-alvo, como uma prova.
-- **Comandos de estudo no Claude Code**, como `/aula` (sessão guiada sobre a meta do dia) e `/simulado` (bateria cronometrada com diagnóstico), que leem e atualizam o seu progresso.
+- **Lições em passos.** Nenhuma explicação supõe que você já sabe fazer o passo do meio. Cada conceito ganha um exemplo do dia a dia.
+- **Três dicas antes do gabarito:** traduzir o enunciado, mostrar qual é a base da resolução e, por último, resolver linha por linha.
+- **Caderno de erros:** onde você travou fica registrado com o motivo.
+- **Revisão espaçada** com o algoritmo FSRS, para que o que você errou volte na hora certa.
+- **Missão do dia e contagem regressiva** quando o estudo tem uma data-alvo.
+- **Simulados cronometrados** com diagnóstico por área, e **redação** com contador de linhas.
+- **Funciona offline no celular:** baixe o conteúdo com Wi-Fi, estude sem conexão e sincronize depois.
+- **Conteúdo em pacotes abertos.** O mesmo formato serve para importar o que uma IA gerou, compartilhar um banco de questões com outra escola e levar os seus dados embora. Também importa GIFT, Aiken e Moodle XML.
 
-## Primeiro tema
+## E a IA?
 
-O primeiro tema é a preparação para um vestibular, começando pela matemática do ensino fundamental feita à mão (tabuada, divisão na chave, frações e porcentagem) e chegando ao conteúdo da prova, com redação e simulados a partir de provas anteriores. A ideia é que outros temas entrem depois, inclusive assuntos que você está aprendendo pela primeira vez.
+É opcional. A plataforma funciona inteira sem chave de API.
 
-## Como funciona
-
-- **Tutor:** o [Claude Code](https://claude.com/claude-code), guiado por um `CLAUDE.md` que define o comportamento pedagógico, e por comandos em `.claude/commands/`.
-- **Painel local:** uma aplicação web em Python com a missão do dia, os exercícios interativos, os flashcards da revisão espaçada e a contagem regressiva.
-- **Estado em arquivos:** `estado/progresso.json` guarda o domínio de 0 a 5 de cada tópico e o histórico de erros; `estado/caderno_de_erros.md` guarda onde e por que você travou. O tutor e o painel leem e escrevem os mesmos arquivos.
-
-O que você conversa com o tutor passa pela API da Anthropic, porque é o Claude que conduz as aulas. O progresso e os arquivos do tema ficam na sua máquina.
+- **Por fora:** o projeto terá skills que ensinam um assistente de IA a gerar conteúdo no formato do Synestia, para você revisar e importar.
+- **Por dentro:** quem configurar uma chave ganha extras, como correção sugerida de redação para o professor revisar. A interface sempre diz o que vai ser enviado ao provedor.
 
 ## Sobre o nome
 
