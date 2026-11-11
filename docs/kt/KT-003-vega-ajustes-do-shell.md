@@ -25,15 +25,17 @@ Vega:
 ## Contexto
 
 O Synestia montou a base do app web sobre a Vega 0.3.0 (TASK-05 da SPEC-001). Na conferência
-dos prints, o usuário apontou três defeitos visuais. Os três vêm de comportamento da Vega e
-aparecem em qualquer produto que use o `AppShell` e o `FocusHeader`. Hoje o Synestia
-contorna dois deles com CSS próprio e convive com o terceiro.
+dos prints, o usuário apontou três defeitos visuais, e a TASK-18 achou um quarto (o título do
+`FocusHeader` sem cor no tema escuro). Todos vêm de comportamento da Vega e aparecem em
+qualquer produto que use o `AppShell` e o `FocusHeader`. Hoje o Synestia contorna dois deles
+com CSS próprio e convive com os outros.
 
 | # | Defeito | Onde aparece | Contorno no Synestia hoje |
 |---|---|---|---|
 | 1 | O menu da conta, com `placement="right-end"` no rodapé da `Sidebar`, começa por cima da borda da barra lateral | Sidebar a partir de 720 px | Nenhum: o menu fica 4 px sobre a borda |
 | 2 | O `body` fica com a margem padrão de 8 px do navegador | Todas as telas: a `BottomNav` e o rodapé fixo do modo foco não encostam na borda da tela | `apps/web/src/app/global.css` com `margin: 0` |
 | 3 | O `FocusHeader` não tem padding horizontal: o botão de sair, a posição (`3/8`) e a barra de progresso encostam nas bordas | Modo foco, em qualquer largura | `className` com `padding-inline: var(--s4)` |
+| 4 | O título do `FocusHeader` não define cor e herda o preto do navegador: no tema escuro, fica quase invisível | Modo foco, tema escuro | Nenhum: os prints escuros tiram o `h1` do axe |
 
 **Prazo desejado:** sem urgência; antes das telas de lição e de simulado do Synestia (ondas 6
 e 7 da SPEC-001, por volta de **18/11**), para os prints dessas telas já saírem certos.
@@ -42,7 +44,8 @@ e 7 da SPEC-001, por volta de **18/11**), para os prints dessas telas já saíre
 
 1. `MenuButton`: o `right-end` abre fora do contêiner lateral, e o gatilho pode ocupar a
    largura toda.
-2. CSS global: reset mínimo no `styles.css`.
+2. CSS global: reset mínimo no `styles.css`, com a cor do texto no `body` e no título do
+   `FocusHeader` (defeitos 2 e 4).
 3. `FocusHeader`: padding horizontal próprio.
 
 Fica fora: posições novas do `MenuButton` além do necessário para o item 1. O Synestia
@@ -93,9 +96,15 @@ Sem reset, o `body` mantém a margem de 8 px do navegador. A `BottomNav` e qualq
 fixo ficam a 8 px da borda inferior, e aparece uma moldura branca em volta do app no tema
 escuro.
 
+Sem `color` no `body`, todo texto que não define cor própria herda o preto do navegador. O
+título do `FocusHeader` é um caso: a regra dele define fonte e tamanho, mas não a cor, e no
+tema escuro ele fica quase invisível, preto sobre `var(--bg)` (prints do modo foco a 1280 px no
+tema escuro, no Synestia). O axe acusa contraste insuficiente nesse título.
+
 **Proposta:** o `styles.css` (ou um `base.css` exportado à parte) com o reset mínimo:
-`html, body { margin: 0 }`, mais o que a Vega já pressupõe (`box-sizing` e o fundo
-`var(--bg)` no `body`).
+`html, body { margin: 0 }`, mais o que a Vega já pressupõe (`box-sizing`, o fundo
+`var(--bg)` e a cor `var(--text)` no `body`). Independentemente do reset, o título do
+`FocusHeader` define `color: var(--text)`, como os títulos dos outros componentes.
 
 ### 3. `FocusHeader` com padding horizontal
 
@@ -111,7 +120,7 @@ da tela.
 | Item | O que o Synestia remove depois da nova versão |
 |---|---|
 | 1 | O `className` de largura na raiz do `MenuButton`, trocado pela prop nova |
-| 2 | O `apps/web/src/app/global.css` |
+| 2 | O `apps/web/src/app/global.css` e a exclusão do `h1` do axe nos prints escuros do modo foco |
 | 3 | O `className` com `padding-inline` no `FocusHeader` do `FocusLayout` |
 
 ## A Vega decide
@@ -120,4 +129,4 @@ da tela.
    que está no rodapé lateral; e o nome da prop de largura (`block`, `fullWidth`).
 2. **Item 2:** reset dentro do `styles.css` ou num `base.css` à parte, para quem não quer
    CSS global.
-3. **Versão:** os três numa 0.3.1.
+3. **Versão:** os quatro numa 0.3.1.
