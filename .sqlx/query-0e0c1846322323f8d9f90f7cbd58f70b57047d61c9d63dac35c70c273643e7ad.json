@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, topic_id, title, blocks::text as \"blocks!\", block_count, source, year,\n                  license, provenance\n           from lessons where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "topic_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "blocks!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "block_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "source",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "year",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 7,
+        "name": "license",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "provenance",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "0e0c1846322323f8d9f90f7cbd58f70b57047d61c9d63dac35c70c273643e7ad"
+}

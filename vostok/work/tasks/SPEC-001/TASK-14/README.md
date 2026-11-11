@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-001
-- **Status:** approved
+- **Status:** done
 - **Onda:** 4
 - **Dependências:** TASK-04, TASK-06
 
@@ -22,11 +22,11 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 - **Tipo:** tarefa
 - **Descrição:** Comandos `backup` e `restore` e o estado do último backup.
 - **Critérios de aceite:**
-  - [ ] O `backup` grava o banco e os arquivos num único arquivo cifrado, e o `restore` traz tudo de volta igual, cada um com um único comando (RF-66, CT-36).
-  - [ ] A restauração só acontece com a instância parada e com a chave certa, e não altera nada quando recusa (RF-66).
-  - [ ] Sem espaço em disco, o backup falha com código diferente de zero e mensagem clara, e o backup anterior continua lá (CB-18).
-  - [ ] A administração consulta o estado do último backup só com a sessão autenticada, e um backup de 8 dias atrás aparece como velho (RF-65, CT-36).
-  - [ ] O backup usa o mesmo arquivo de chave, no mesmo formato, que o login usa para guardar o segredo do 2FA, sem pedir outra chave (RF-66).
+  - [x] O `backup` grava o banco e os arquivos num único arquivo cifrado, e o `restore` traz tudo de volta igual, cada um com um único comando (RF-66, CT-36).
+  - [x] A restauração só acontece com a instância parada e com a chave certa, e não altera nada quando recusa (RF-66).
+  - [x] Sem espaço em disco, o backup falha com código diferente de zero e mensagem clara, e o backup anterior continua lá (CB-18).
+  - [x] A administração consulta o estado do último backup só com a sessão autenticada, e um backup de 8 dias atrás aparece como velho (RF-65, CT-36).
+  - [x] O backup usa o mesmo arquivo de chave, no mesmo formato, que o login usa para guardar o segredo do 2FA, sem pedir outra chave (RF-66).
 - **Rótulos:** SPEC-001, padrao
 - **Estimativa:** padrao
 - **Bloqueada por:** TASK-04, TASK-06

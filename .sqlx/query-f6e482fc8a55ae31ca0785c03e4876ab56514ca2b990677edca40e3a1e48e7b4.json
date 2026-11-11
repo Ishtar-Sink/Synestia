@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select question_id, area from mock_exam_questions\n         where mock_exam_id = $1 order by position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "question_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "area",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "f6e482fc8a55ae31ca0785c03e4876ab56514ca2b990677edca40e3a1e48e7b4"
+}

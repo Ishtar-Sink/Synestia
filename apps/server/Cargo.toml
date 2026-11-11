@@ -16,7 +16,7 @@ name = "synestia-server"
 path = "src/main.rs"
 
 [dependencies]
-axum = "0.8"
+axum = { version = "0.8", features = ["multipart"] }
 tokio = { version = "1", features = ["full"] }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "time", "migrate", "macros"] }
 uuid = { version = "1", features = ["v7", "serde"] }
@@ -34,7 +34,7 @@ ipnet = "2"
 tower = { version = "0.5", features = ["util"] }
 argon2 = "0.5"
 totp-rs = { version = "5", features = ["gen_secret", "otpauth", "qr"] }
-chacha20poly1305 = "0.10"
+chacha20poly1305 = { version = "0.10", features = ["stream"] }
 sha2 = "0.10"
 rand = "0.9"
 base64 = "0.22"
@@ -42,9 +42,16 @@ time-tz = { version = "2", features = ["db"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 csv = "1"
 axum-extra = { version = "0.10", features = ["cookie"] }
+jsonschema = { version = "0.61", default-features = false }
+infer = "0.22"
+serde_yaml_ng = "0.10"
+hkdf = "0.12"
+hex = "0.4"
+tar = "0.4"
+futures-util = "0.3"
 
 [dev-dependencies]
 testcontainers-modules = { version = "0.15", features = ["postgres"] }
-reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "rustls-tls"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "rustls-tls", "multipart"] }
 tokio-test = "0.4"
 tempfile = "3"

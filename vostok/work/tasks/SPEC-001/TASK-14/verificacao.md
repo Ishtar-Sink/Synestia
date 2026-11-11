@@ -17,7 +17,7 @@ cargo test -p synestia-server --lib administration:: 2>&1 | grep -E '^test |^tes
 cargo test -p synestia-server --test administration_backup_restore --test administration_backup_status 2>&1 | grep -E '^test |^test result'
 docker compose build && docker compose pull --ignore-buildable
 # evidência: backup-restore-docker.txt
-mkdir -p secrets && { [ -f secrets/synestia_key ] || openssl rand -hex 32 > secrets/synestia_key; } && docker compose up -d --no-build --wait && docker compose exec -T app mkdir -p /var/lib/synestia/backups && docker compose exec -T app synestia-server backup --out /var/lib/synestia/backups/verificacao.synbak; echo "backup exit=$?"; docker compose stop app && docker compose run --rm -T app restore --from /var/lib/synestia/backups/verificacao.synbak; echo "restore exit=$?"; docker compose start app && curl -sS --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/healthz; echo; docker compose down
+mkdir -p secrets && { [ -f secrets/synestia_key ] || openssl rand -hex 32 > secrets/synestia_key; } && docker compose up -d --no-build --wait && docker compose exec -T app mkdir -p /var/lib/synestia/backups && docker compose exec -T app synestia-server backup --out /var/lib/synestia/backups/verificacao.synbak; echo "backup exit=$?"; docker compose stop app && docker compose run --rm -T app restore --from /var/lib/synestia/backups/verificacao.synbak; echo "restore exit=$?"; docker compose up -d --no-build --wait app && curl -sS --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/healthz; echo; docker compose down
 ```
 
 ### Evidências

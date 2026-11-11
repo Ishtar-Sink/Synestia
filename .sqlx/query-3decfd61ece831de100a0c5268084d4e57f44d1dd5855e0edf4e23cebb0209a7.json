@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, title, prompt, support_texts::text as support_texts, min_lines, max_lines,\n                  source, year, license, provenance\n           from essay_prompts where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "prompt",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "support_texts",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "min_lines",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "max_lines",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "source",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "year",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 8,
+        "name": "license",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "provenance",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "3decfd61ece831de100a0c5268084d4e57f44d1dd5855e0edf4e23cebb0209a7"
+}

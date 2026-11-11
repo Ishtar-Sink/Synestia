@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
+use synestia_server::administration::interface::cli;
 use synestia_server::config::Config;
 
 #[derive(Parser)]
@@ -29,6 +30,15 @@ enum Command {
         #[arg(long)]
         from: PathBuf,
     },
+}
+
+fn load_config() -> Result<Config, ExitCode> {
+    let config = Config::from_env().map_err(|e| {
+        eprintln!("erro: {e}");
+        ExitCode::FAILURE
+    })?;
+    synestia_server::telemetry::init(&config.log_level);
+    Ok(config)
 }
 
 #[tokio::main]
@@ -61,10 +71,13 @@ async fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         },
-        // TODO(TASK-14): backup e restauração do banco e dos arquivos
-        Command::Backup { out: _ } | Command::Restore { from: _ } => {
-            eprintln!("erro: comando ainda não implementado");
-            ExitCode::from(2)
-        }
+        Command::Backup { out } => match load_config() {
+            Ok(config) => cli::run_backup(&config, &out).await,
+            Err(code) => code,
+        },
+        Command::Restore { from } => match load_config() {
+            Ok(config) => cli::run_restore(&config, &from).await,
+            Err(code) => code,
+        },
     }
 }

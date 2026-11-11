@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, topic_id, statement, options::text as \"options!\", hints::text as hints,\n                  solution_lines::text as \"solution_lines!\", source, year, license, provenance\n           from questions where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "topic_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "statement",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "options!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "hints",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "solution_lines!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "source",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "year",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 8,
+        "name": "license",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "provenance",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "6f0084f281c92f48fca35f6c1c2cd4a06c3c119436b61a5910aa28bbd689920c"
+}

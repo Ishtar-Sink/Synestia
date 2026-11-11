@@ -145,5 +145,6 @@ pub enum ExportFormat {
 
 #[derive(Deserialize, IntoParams)]
 pub struct ExportQuery {
+    #[param(inline)]
     pub format: Option<ExportFormat>,
 }

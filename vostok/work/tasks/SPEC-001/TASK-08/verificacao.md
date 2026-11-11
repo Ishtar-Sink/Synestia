@@ -8,6 +8,7 @@
 ### Verificação
 
 ```bash
+cargo test -p synestia-server --test openapi_refs
 cargo fmt --all -- --check
 cargo clippy -p synestia-server --all-targets -- -D warnings
 # evidência: content-unit.txt

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into mock_exams\n                (id, package_id, item_key, title, duration_minutes, area_weights, source, year,\n                 license, provenance, created_at, updated_at)\n             values ($1, $2, $3, $4, $5, $6::text::jsonb, $7, $8, $9, $10, $11, $11)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Int4",
+        "Text",
+        "Text",
+        "Int2",
+        "Text",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "57c833716b245c2bc936f338804dec7e61b8c8b3d647a4f66ee0a3f9bec70727"
+}

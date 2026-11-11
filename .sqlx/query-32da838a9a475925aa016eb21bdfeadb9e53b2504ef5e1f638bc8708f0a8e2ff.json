@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into cards\n                (id, topic_id, item_key, front, back, source, year, license, provenance,\n                 created_at, updated_at)\n             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int2",
+        "Text",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "32da838a9a475925aa016eb21bdfeadb9e53b2504ef5e1f638bc8708f0a8e2ff"
+}

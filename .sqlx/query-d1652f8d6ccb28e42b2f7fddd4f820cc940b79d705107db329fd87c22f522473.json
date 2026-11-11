@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select l.id, l.topic_id, l.title, l.block_count\n         from lessons l\n         join topics tp on tp.id = l.topic_id\n         join themes th on th.id = tp.theme_id\n         join content_packages p on p.id = th.package_id\n         order by p.imported_at, th.position, th.item_key, tp.position, tp.item_key,\n                  l.position, l.item_key",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "topic_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "block_count",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d1652f8d6ccb28e42b2f7fddd4f820cc940b79d705107db329fd87c22f522473"
+}

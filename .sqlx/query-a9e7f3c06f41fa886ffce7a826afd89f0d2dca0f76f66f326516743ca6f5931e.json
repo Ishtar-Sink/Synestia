@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select child.relname::text as \"child!\", parent.relname::text as \"parent!\"\n           from pg_constraint co\n           join pg_class child on child.oid = co.conrelid\n           join pg_class parent on parent.oid = co.confrelid\n           join pg_namespace n on n.oid = child.relnamespace\n           where co.contype = 'f' and n.nspname = 'public'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "child!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "parent!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "a9e7f3c06f41fa886ffce7a826afd89f0d2dca0f76f66f326516743ca6f5931e"
+}

@@ -10,19 +10,24 @@ wave: 4
 covers: [RF-10, RF-11, RF-12, RF-13, CT-09, CT-10, CB-03, CB-04, CB-05]
 type: historia
 labels: [SPEC-001, padrao]
-status: approved
-content_hash: be0baa7cb1c0e4f8864e1eae674588a4484524aabde8dabaddc4b917cc540d1e
-adjustments: 0
-adjusted_at: null
+status: done
+content_hash: ae8ec59d410dd82d53d347cb981eb1ce12ff101b013801490de36b77a3bc43aa
+adjustments: 2
+adjusted_at: 2026-11-11T17:44:33Z
 approved_at: 2026-11-10T23:41:03Z
 approved_hash: be0baa7cb1c0e4f8864e1eae674588a4484524aabde8dabaddc4b917cc540d1e
 attempts: 0
-tests_result: null
-regression_result: null
-evidence_result: null
+tests_result: passed
+regression_result: passed
+evidence_result: passed
 waiting_on: []
 waiting_reason: null
-execution_hash: cdc32da76774eb49156cac660204cc0d308e3640bd8cc4fa6e27b25256f540ee
-verification_hash: 977afc0df3425767fe7d79c8db71be8e56b8771866bc7d0c9d822abcb097ef31
-criteria_hash: 774347bc93a59ac59d7adfe86b2cbc4ff1414f585d08c4a2513b151cea453aa7
-state_hash: a6a50691d8318898dca6963b3a0061ca480df4fb909cc59d3718a6e4e5757736
+execution_hash: 5c5346a6cf8bb8e42dfbdd307e2a7ee8bcb6b599eb9da6efcf9aa2d464da23ad
+verification_hash: 30e83e83d9ed8e33dc853f0b8fe09eba0a42176bb83fdcb0b2f2e058b8c1ca4c
+criteria_hash: 4df615eb897759067daea5715cd46d6b80bfa82fd5e9527ce763a866e874f887
+state_hash: 2ade7f6e684826116e9a07e102539e072090a0806611a686ebabfb51b99165c0
+model: claude-opus-5-5
+executive_hash: 4aefa3fcf562ce4063e96338cd8e043e2c7b27812723a5dba63244b36844e7c7
+technical_hash: f42b37825d00630cf5b1929f261efec8302e6099ae7e5917e01ddccf7fe78ef6
+baseline_commit: ef0c248fba28e7252ea08b8a02b8d3cdbee34084
+updated_at: 2026-11-11T17:44:33Z
