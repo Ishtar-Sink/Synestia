@@ -1,11 +1,16 @@
 import { Button, Checkbox } from '@ishtar-sink/vega';
 import { createRoute, useNavigate, useSearch } from '@tanstack/react-router';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MATH_PREVIEW_SAMPLES } from '../features/math-formula/math-preview-samples';
 import { ApiProblem } from './api/client';
 import { FocusLayout } from './focus-layout';
 import { appLayoutRoute, rootRoute } from './root-routes';
 import { ScreenState } from './screen-states';
+
+const MathProse = lazy(() =>
+  import('../features/math-formula/math-prose').then((m) => ({ default: m.MathProse })),
+);
 
 // Rotas só de desenvolvimento: dão aos prints e ao e2e o modo foco e os estados de tela antes de
 // existirem telas com dados.
@@ -68,6 +73,28 @@ function StatesPreview() {
   );
 }
 
+function MathPreview() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { sample } = mathPreviewRoute.useParams();
+
+  return (
+    <FocusLayout
+      title={t('preview.focusTitle')}
+      onExit={() => void navigate({ to: '/' })}
+      action={
+        <Button size="lg" block>
+          {t('preview.focusAction')}
+        </Button>
+      }
+    >
+      <Suspense fallback={null}>
+        <MathProse size="reading" markdown={MATH_PREVIEW_SAMPLES[sample]} />
+      </Suspense>
+    </FocusLayout>
+  );
+}
+
 const focusPreviewRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/__preview/focus',
@@ -77,11 +104,26 @@ const focusPreviewRoute = createRoute({
   component: FocusPreview,
 });
 
+const mathPreviewRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/__preview/math/$sample',
+  params: {
+    parse: ({ sample }): { sample: keyof typeof MATH_PREVIEW_SAMPLES } => {
+      if (sample !== 'with' && sample !== 'without' && sample !== 'invalid') {
+        throw new Error('unknown math sample');
+      }
+      return { sample };
+    },
+    stringify: ({ sample }) => ({ sample }),
+  },
+  component: MathPreview,
+});
+
 const statesPreviewRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/__preview/states/$state',
   component: StatesPreview,
 });
 
-export const previewRoutes = [focusPreviewRoute];
+export const previewRoutes = [focusPreviewRoute, mathPreviewRoute];
 export const previewLayoutRoutes = [statesPreviewRoute];

@@ -19,3 +19,22 @@
 **Referências da spec.** RF-38, CT-23, RNF-03, RNF-09, RN-14, CA-11; "Componentes afetados" (`apps/web/src/features/math-formula/`).
 
 **Arquivos em comum com a onda.** `apps/web/package.json`, que a TASK-03 (mesma onda 3) também pode alterar se precisar de dependência; o `pnpm install` de uma deve rodar depois do da outra. `apps/web/src/app/preview-routes.tsx` só é alterado por esta tarefa na onda 3. As demais tarefas da onda (TASK-06, TASK-08, TASK-14 e TASK-26) não tocam em `apps/web`.
+
+**O que mudou na execução.**
+- Os 13 arquivos são os do plano: `apps/web/package.json` (2 linhas em `dependencies`), `apps/web/src/app/preview-routes.tsx` (44 inserções e 2 remoções) e 11 arquivos novos, 9 em `apps/web/src/features/math-formula/` e 2 specs de e2e. O registro não traz desvio em relação ao plano.
+- A evidência `entry-without-katex.txt` mudou de procedimento (ajuste 1 do histórico). Agora o build e o `check-entry-budget.mjs` com `--forbid-text 'KaTeX parse error'` rodam num comando só, e a saída traz `budget: ok` e `forbidden text absent`.
+- As evidências foram geradas durante a execução e conferidas pelo usuário; o registro guarda o sha256 de cada uma.
+
+**Como foi verificado.**
+- Testes unitários: 13 passam em 3 arquivos (`remark-math-class-names`, `math-formula` e `math-prose`).
+- E2E (`math-formula.spec.ts`): 3 passam. Cobrem o carregamento só na tela com fórmula, o MathML e a rolagem a 360 px.
+- Prints: 3 PNG gravados (`formula-360-claro`, `formula-1280-escuro` e `formula-invalida-360-escuro`).
+- Orçamento: o script mediu 142,9 KB na primeira tela, contra o limite de 170 KB. O chunk do KaTeX tem 259,38 KB (77,78 KB em gzip) e fica fora dela.
+- Regressão: os 3 comandos do baseline rodaram de novo, com código de saída 0. A Verificação não teve falhas.
+
+**Pontos de atenção.**
+- O título do `FocusHeader` da Vega não define cor e fica quase invisível no tema escuro. Os prints escuros tiram o `h1` do axe por causa disso. O defeito foi pedido à Vega em `docs/kt/KT-003-vega-ajustes-do-shell.md` (defeito 4). Depois da correção, conferir os prints escuros.
+- A estrutura dos nós do `remark-math` (`data.hProperties` e `data.hChildren`) é detalhe do `mdast-util-math`. O teste `keeps the classes after the Vega sanitize schema` quebra se ela mudar numa atualização.
+- O plugin de classes existe porque o `PROSE_SCHEMA` da Vega só aceita `language-*` em `code`. Se a Vega mudar esse schema, o plugin precisa ser revisto.
+- O chunk `math-prose` (178,17 KB, 53,82 KB em gzip) é separado do `index`, a entrada do app.
+- As rotas `/__preview/math/*` existem só em desenvolvimento, e o e2e e os prints dependem delas. Quando as telas de lição (TASK-16) e questão (TASK-19) existirem, avaliar se o e2e passa a usá-las.

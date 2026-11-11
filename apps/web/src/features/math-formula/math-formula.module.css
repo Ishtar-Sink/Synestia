@@ -1,0 +1,10 @@
+.display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--s2);
+}
+
+.source {
+  font-family: monospace;
+  color: var(--text-muted);
+}

@@ -1,3 +1,5 @@
 <!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
 
 Faz as fórmulas matemáticas aparecerem desenhadas nas lições e questões, com uma versão que o leitor de tela entende. A biblioteca de fórmulas só é baixada nas telas que têm fórmula, então a abertura do app continua leve. É uma tarefa padrão, de risco baixo, que destrava a lição em passos e a questão com as três dicas.
+
+**O que foi entregue.** As fórmulas matemáticas agora aparecem desenhadas nas lições e questões, e o leitor de tela também consegue lê-las. A biblioteca de fórmulas só é baixada nas telas que têm fórmula, e a primeira tela ficou com 142,9 KB, dentro do limite de 170 KB. Foram 13 testes de componente e 3 testes no navegador, todos aprovados. Eles confirmam que a biblioteca só carrega onde há fórmula, que o conteúdo chega ao leitor de tela e que uma fórmula longa rola dentro do próprio bloco a 360 px. Foram gerados 3 prints (celular claro, computador escuro e fórmula com erro no celular escuro), conferidos pelo usuário. Se a biblioteca falhar ou a fórmula estiver errada, o texto original aparece no lugar, sem travar a tela.
