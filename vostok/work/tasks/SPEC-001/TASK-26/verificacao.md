@@ -9,9 +9,9 @@
 # evidência: caddy-validate.txt
 ssh -T server 'caddy validate --config /opt/homebrew/etc/Caddyfile 2>&1 | tail -1'
 # evidência: synestia-local-healthz.txt
-ssh -T server 'curl -sS --resolve synestia.local:443:127.0.0.1 --cacert "$HOME/Library/Application Support/Caddy/pki/authorities/local/root.crt" https://synestia.local/healthz'
+ssh -T server 'curl -sS localhost:2019/pki/ca/local | python3 -c "import json,sys; open(\"/tmp/caddy-root.crt\",\"w\").write(json.load(sys.stdin)[\"root_certificate\"])" && curl -sS --resolve synestia.local:443:127.0.0.1 --cacert /tmp/caddy-root.crt https://synestia.local/healthz'
 # evidência: synestia-local-headers.txt
-ssh -T server 'curl -sSI --resolve synestia.local:443:127.0.0.1 --cacert "$HOME/Library/Application Support/Caddy/pki/authorities/local/root.crt" https://synestia.local/ | grep -iE "^(HTTP/|strict-transport-security|content-security-policy|x-content-type-options|referrer-policy)"'
+ssh -T server 'curl -sS localhost:2019/pki/ca/local | python3 -c "import json,sys; open(\"/tmp/caddy-root.crt\",\"w\").write(json.load(sys.stdin)[\"root_certificate\"])" && curl -sSI --resolve synestia.local:443:127.0.0.1 --cacert /tmp/caddy-root.crt https://synestia.local/ | grep -iE "^(HTTP/|strict-transport-security|content-security-policy|x-content-type-options|referrer-policy)"'
 # evidência: synestia-containers.txt
 ssh -T server 'cd ~/apps/synestia && docker compose ps --format "{{.Service}} {{.State}}" && docker compose exec -T app id -u'
 ssh -T server 'curl -sk -o /dev/null -w "%{http_code}\n" https://nebula.local/api/health'
