@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-001
-- **Status:** approved
+- **Status:** pending
 - **Onda:** 3
 - **Dependências:** TASK-05
 

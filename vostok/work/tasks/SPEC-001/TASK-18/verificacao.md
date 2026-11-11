@@ -15,8 +15,7 @@ pnpm --filter @synestia/web exec vitest run src/features/math-formula --reporter
 # evidência: math-formula-e2e.txt
 pnpm --filter @synestia/web exec playwright test e2e/math-formula.spec.ts
 # evidência: entry-without-katex.txt
-pnpm --filter @synestia/web build
-pnpm --filter @synestia/web exec node scripts/check-entry-budget.mjs --forbid-text 'KaTeX parse error'
+pnpm --filter @synestia/web build && pnpm --filter @synestia/web exec node scripts/check-entry-budget.mjs --forbid-text 'KaTeX parse error'
 ```
 
 ### Evidências
