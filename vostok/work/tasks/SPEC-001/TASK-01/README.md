@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-001
-- **Status:** executed
+- **Status:** done
 - **Onda:** 1
 - **Dependências:** -
 
@@ -22,10 +22,10 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 - **Tipo:** tarefa
 - **Descrição:** Workspaces Cargo e pnpm, CI com lint, typecheck, testes, cobertura e auditoria, e o glossário pt-br e en.
 - **Critérios de aceite:**
-  - [ ] O workspace pnpm instala e os scripts da raiz rodam sem erro.
-  - [ ] O workspace Cargo declara `apps/server` como membro, com edição 2024 e `unsafe_code` proibido.
-  - [ ] A CI tem os jobs de Rust e web, com lint, testes e auditoria, e passa no GitHub.
-  - [ ] O glossário pt-br ↔ en tem os termos do domínio.
+  - [x] O workspace pnpm instala e os scripts da raiz rodam sem erro.
+  - [x] O workspace Cargo declara `apps/server` como membro, com edição 2024 e `unsafe_code` proibido.
+  - [x] A CI tem os jobs de Rust e web, com lint, testes e auditoria, e passa no GitHub.
+  - [x] O glossário pt-br ↔ en tem os termos do domínio.
 - **Rótulos:** SPEC-001, padrao
 - **Estimativa:** padrao
 - **Bloqueada por:** -
