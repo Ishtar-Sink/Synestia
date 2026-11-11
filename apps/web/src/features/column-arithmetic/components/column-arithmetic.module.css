@@ -1,0 +1,134 @@
+.figure {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+.paper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xxl);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ca-columns), 1ch);
+  column-gap: var(--s1);
+}
+
+.cell {
+  position: relative;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--motion-fast) var(--motion-ease-standard),
+    color var(--motion-fast) var(--motion-ease-standard);
+}
+
+.cell[data-kind='operator'],
+.cell[data-kind='carry'] {
+  color: var(--text-muted);
+}
+
+.cell[data-active='true'] {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.cell[data-remainder='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cell[data-underline='true'] {
+  border-bottom: 2px solid var(--text);
+  border-radius: 0;
+}
+
+.cell[data-struck='true'] {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.cell[data-comma-after='true']::after {
+  content: ',';
+  position: absolute;
+  left: 100%;
+}
+
+.key {
+  display: grid;
+  min-width: 3ch;
+}
+
+.divisor {
+  padding-inline: var(--s2);
+  border-left: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+.quotient {
+  padding-inline: var(--s2);
+  color: var(--text-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Passo a passo e tela de treino. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.position {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.spoken {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.inputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s3);
+}
+
+.inputRow > :first-child {
+  flex: 1 1 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

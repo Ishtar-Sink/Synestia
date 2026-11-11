@@ -3,8 +3,10 @@ import type { paths } from './schema';
 
 // O servidor confere a origem da requisição (cabeçalho `Origin`, que o navegador já envia nas
 // requisições que alteram dados), então o cliente não precisa de cookie nem de cabeçalho de CSRF.
+// Os caminhos gerados no `schema.d.ts` já trazem o prefixo `/api/v1`; a origem da página deixa a
+// URL absoluta, que o `Request` exige fora do navegador (testes).
 export const apiClient = createClient<paths>({
-  baseUrl: '/api/v1',
+  baseUrl: globalThis.location.origin,
   credentials: 'same-origin',
   // Por função, para o `mockFetch` dos testes valer mesmo depois da criação do cliente.
   fetch: (request) => globalThis.fetch(request),

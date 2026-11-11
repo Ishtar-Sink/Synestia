@@ -1,4 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { profileOk } from './fixtures/onboarding/identity-fixtures';
+import { mockApi } from './support/mock-api';
+
+// A guarda de sessão do shell consulta a conta antes de abrir qualquer tela.
+test.beforeEach(async ({ page }) => {
+  await mockApi(page, { 'GET /account': { body: profileOk } });
+});
 
 test.describe('app shell', () => {
   test('shows the bottom nav below 720 px and the sidebar from 720 px', async ({ page }) => {

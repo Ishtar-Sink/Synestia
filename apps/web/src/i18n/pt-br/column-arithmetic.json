@@ -55,5 +55,33 @@
     "division_by_zero": "Não dá para dividir por zero: não existe quantas vezes o zero cabe num número.",
     "negative_result": "O primeiro número precisa ser maior ou igual ao segundo para armar a subtração.",
     "invalid_option": "Quantidade de casas decimais inválida."
+  },
+  "practice": {
+    "title": "Treinar contas",
+    "description": "Digite uma conta e veja o passo a passo, do jeito do papel.",
+    "inputLabel": "Sua conta",
+    "inputHelp": "Por exemplo: 15 ÷ 2,5, 3,5 × 2,5, 1.036 + 287 ou 1.000 − 287.",
+    "submit": "Montar a conta",
+    "emptyTitle": "Nenhuma conta ainda",
+    "emptyDescription": "Digite uma conta acima para ver cada passo, com o algarismo da vez em destaque.",
+    "divisionByZeroTitle": "Não se divide por zero",
+    "problemTitle": "Não deu para montar essa conta",
+    "invalidExpression": "Use dois números e um sinal: ÷, ×, + ou −. A vírgula separa os decimais."
+  },
+  "walkthrough": {
+    "previous": "Passo anterior",
+    "next": "Próximo passo",
+    "position": "Passo {current} de {total}",
+    "figureLabel": "Conta armada: {left} {operator} {right}"
+  },
+  "operator": {
+    "divide": "dividido por",
+    "multiply": "vezes",
+    "add": "mais",
+    "subtract": "menos"
+  },
+  "table": {
+    "title": "Não sei. Me mostra a tabuada do {factor}",
+    "row": "{factor} × {multiplier} = {product}"
   }
 }

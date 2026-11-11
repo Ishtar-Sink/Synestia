@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-001
-- **Status:** approved
+- **Status:** done
 - **Onda:** 4
 - **Dependências:** TASK-03
 
@@ -22,14 +22,14 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 - **Tipo:** historia
 - **Descrição:** `ColumnArithmetic` com texto equivalente, tabuada sob demanda e a tela de entrada livre.
 - **Critérios de aceite:**
-  - [ ] Cada passo da conta armada mostra o algarismo ativo destacado e tem o texto equivalente lido pelo leitor de tela, anunciado ao avançar (RF-35, CT-21).
-  - [ ] A grade mostra as marcas do motor (traço, resto, riscado e vírgula), e o divisor e o quociente parcial ficam na chave (RF-35).
-  - [ ] A tabuada do divisor fica fechada e abre sob demanda, só na divisão (RF-37).
-  - [ ] A tela "Treinar contas" aceita uma conta digitada e a conduz pelos passos do motor (RF-36, CT-22).
-  - [ ] A divisão por zero é explicada em tom informativo, sem abrir passos (CB-09, CT-22).
-  - [ ] A tela tem os estados vazio (com texto explicativo), carregando e de conta não entendida (persona, RF-68).
-  - [ ] A tela funciona a 360 px e a 1280 px, nos temas claro e escuro, sem rolagem horizontal e sem violações do axe.
-  - [ ] Typecheck e lint do app sem erro nem warning, e os testes da base e do motor continuam passando.
+  - [x] Cada passo da conta armada mostra o algarismo ativo destacado e tem o texto equivalente lido pelo leitor de tela, anunciado ao avançar (RF-35, CT-21).
+  - [x] A grade mostra as marcas do motor (traço, resto, riscado e vírgula), e o divisor e o quociente parcial ficam na chave (RF-35).
+  - [x] A tabuada do divisor fica fechada e abre sob demanda, só na divisão (RF-37).
+  - [x] A tela "Treinar contas" aceita uma conta digitada e a conduz pelos passos do motor (RF-36, CT-22).
+  - [x] A divisão por zero é explicada em tom informativo, sem abrir passos (CB-09, CT-22).
+  - [x] A tela tem os estados vazio (com texto explicativo), carregando e de conta não entendida (persona, RF-68).
+  - [x] A tela funciona a 360 px e a 1280 px, nos temas claro e escuro, sem rolagem horizontal e sem violações do axe.
+  - [x] Typecheck e lint do app sem erro nem warning, e os testes da base e do motor continuam passando.
 - **Rótulos:** SPEC-001, padrao
 - **Estimativa:** padrao
 - **Bloqueada por:** TASK-03

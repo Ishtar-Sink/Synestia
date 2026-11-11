@@ -25,7 +25,7 @@ pnpm --filter @synestia/web lint
 - `treinar-contas-passos-360.png` (print): `pnpm --filter @synestia/web exec playwright test e2e/column-arithmetic.print.spec.ts`
   - Título: Treinar contas com 15 ÷ 2,5 no celular
   - Prova: a conta digitada vira a divisão na chave, com o algarismo da vez em destaque e a tabuada aberta, a 360 px sem rolagem horizontal (RF-35, RF-36, RF-37, CT-22).
-  - Trecho: a chave com o divisor, uma célula destacada em `primarySoft`, "Passo 3 de N" e a lista da tabuada.
+  - Trecho: a chave com o divisor 25 (o 2,5 sem a vírgula, depois de igualar as casas decimais), uma célula destacada em `primarySoft`, "Passo 3 de N" e a lista da tabuada do 25.
   - Falha: grade desalinhada, nenhum algarismo destacado ou a página cortada na lateral.
   - Requer: `apps/web/src/features/column-arithmetic/practice/practice-arithmetic-page.tsx`, `apps/web/e2e/column-arithmetic.print.spec.ts`
 - `treinar-contas-passos-1280-escuro.png` (print): `pnpm --filter @synestia/web exec playwright test e2e/column-arithmetic.print.spec.ts`

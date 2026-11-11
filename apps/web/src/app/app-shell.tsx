@@ -38,7 +38,7 @@ function readCompact() {
   return window.matchMedia(COMPACT_QUERY).matches;
 }
 
-function SynestiaMark() {
+export function SynestiaMark() {
   return (
     <svg
       width="16"

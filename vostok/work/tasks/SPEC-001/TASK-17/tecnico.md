@@ -11,8 +11,28 @@
 - **Rota `/arithmetic-practice` dentro do `AppShell`** (filha de `appLayoutRoute`), fora do modo foco: o RF-18 lista só lição, questão, revisão, simulado e redação. O caminho em inglês segue as rotas da TASK-05 (`/study`, `/review`).
 - **Estados:** a tela não consulta a API, então não usa o `ScreenState` da TASK-05. O carregando é o `pendingComponent` da rota lazy (`LoadingState` da Vega), o vazio é o `EmptyState` antes da primeira conta, e os "erros" são os avisos de conta não entendida e de divisão por zero.
 
+**Como foi feito.** `parseArithmeticInput` (`practice/parse-arithmetic-input.ts`) tira os espaços das pontas e casa a entrada com uma expressão que aceita dois números separados por um sinal. `÷ / :` dividem, `× x X *` multiplicam, `+` soma e `− -` subtrai. Os números seguem sem mudança para `validateOperands` do motor, que lê o formato pt-br (`1.036`, `2,5`). Um problema devolvido vira `{ kind: 'error', code }`, e uma entrada que não casa vira `invalid_expression`. A divisão por zero é recusada antes de `planSteps`, então nenhum passo é aberto (CB-09).
+
+`ColumnArithmetic` (`components/column-arithmetic.tsx`) desenha o `ArithmeticStep` como grade CSS sobre `GridCell[][]` (linhas × colunas), com uma coluna por célula definida por variável CSS. Cada célula é um `<span>` com `data-kind`, `data-active` e as marcas `data-underline`, `data-remainder`, `data-struck` e `data-comma-after`. A grade é `aria-hidden`, e a `figcaption` oculta traz `t(step.spoken_text_key, step.spoken_params)`. Na divisão, a chave mostra `step.divisor` e `step.quotient`. O estilo usa só tokens da Vega e desliga a transição com `prefers-reduced-motion`.
+
+`ColumnArithmeticWalkthrough` calcula os passos com `useMemo(planSteps)` e volta ao primeiro passo quando a conta muda. Os botões "Passo anterior" e "Próximo passo" são `Button` `size="lg"` (48 px) e ficam desabilitados nas pontas. Um `<p role="status" aria-live="polite">` anuncia a frase do passo atual. `MultiplicationTable` aparece só na divisão, com `factor={steps.at(-1)?.divisor ?? right}`, ou seja, o divisor com que o motor fez a conta.
+
+`MultiplicationTable` (`components/multiplication-table.tsx`) é um `Disclosure` não controlado, com `defaultOpen={false}` e o ícone `LightbulbIcon`. Dentro, uma `<ol>` lista os multiplicadores de 1 a 10. O fator `'2,5'` vira número trocando a vírgula por ponto, e o produto é formatado com `Intl.NumberFormat('pt-BR')`.
+
+`PracticeArithmeticPage` (`practice/practice-arithmetic-page.tsx`) usa `PageHeader` com `title` e `subtitle`, e um `<form>` com `TextField` "Sua conta" e o `Button` "Montar a conta". Sem resultado, mostra o `EmptyState`. Divisão por zero vai para `Callout` `tone="info"` e os demais problemas do motor para `tone="neutral"`, ambos com `live="polite"`. Uma conta lida vai para o `ColumnArithmeticWalkthrough`.
+
+**Rota.** `/arithmetic-practice` é filha de `appLayoutRoute` em `routes.tsx`, com `lazyRouteComponent` apontando para `practice-arithmetic-page`. O `pendingComponent` é `RoutePending`, um componente do próprio `routes.tsx` que chama `useTranslation()` e devolve o `LoadingState` com `t('states.loading')` do namespace `common` e `rows={3}`. As rotas da TASK-07 não foram alteradas.
+
+**i18n.** `column-arithmetic.json` (namespace da TASK-03, sem registrar outro) ganha as chaves `practice.*`, `walkthrough.*`, `operator.*` e `table.*`, fora de `steps` e `errors`. As frases faladas são as da TASK-03.
+
+**Verificação.** Os testes da tarefa (parser, `ColumnArithmetic`, tabuada, navegação pelos passos e tela) passaram, e a Verificação inteira teve código de saída 0. A regressão passou: dois comandos iguais ao baseline e um com acréscimo. O `column-arithmetic.print.spec.ts` gerou cinco prints, a 360 e 1280 px, claro e escuro, com axe e conferência de rolagem horizontal. As evidências estão em `TASK-17/evidencias/`: EV-01 (testes) e EV-02 a EV-06 (prints). Todas foram conferidas pelo usuário, e EV-01 e EV-03 foram conferidas de novo depois de mudarem.
+
+**Pontos de atenção.** No print de página inteira a 360 px, a navegação inferior fixa do shell cobre parte da tabuada aberta. Isso foi aceito como comportamento do shell, sem ajuste na tela. Os ajustes de execução estão no Ajuste 1, no fim deste documento.
+
 **Riscos.** A tela depende dos tipos públicos do motor (`GridCell`, `ArithmeticStep`, `InputProblemCode`); uma mudança neles quebra o typecheck aqui. O arquivo `column-arithmetic.json` é criado pela TASK-03 e alterado aqui: as chaves novas ficam fora de `steps` e `errors`, para não colidir.
 
 **Referências da spec.** RF-35, RF-36, RF-37, CT-21, CT-22, CB-09, FA-08, RN-14, RNF-01, RNF-02, RNF-05, RNF-07; decisão 2 (motor nas lições e no "Treinar contas"); "Contratos e interfaces", motor da conta armada; ESTUDO-002, "Conteúdo matemático".
 
 **Arquivos em comum com a onda.** `apps/web/src/app/routes.tsx`, alterado também pelas telas da onda 4 (TASK-07 e TASK-09): o Coordenador as executa em sequência nesse arquivo.
+
+Ajuste 1: a guarda de sessão da TASK-07 pede `GET /account` antes da casca, então os prints mockam essa rota com o `profileOk`; os componentes usam o namespace `column-arithmetic` explicitamente; o `pendingComponent` é um componente traduzido do `routes.tsx`, porque o `t` não existe fora de um componente; a grade segue o `GridCell[][]` do motor (linhas × colunas); o quociente vem do texto de `step.quotient`, já com a vírgula; a tabuada usa o divisor do motor (`steps.at(-1)?.divisor`), que é 25 em 15 ÷ 2,5 depois de igualar as casas; o teste das marcas usa a subtração com empréstimo para o `struck` e um dividendo decimal ou um passo escrito à mão para o `comma_after`; e o `PageHeader` da Vega recebe a descrição na prop `subtitle`.

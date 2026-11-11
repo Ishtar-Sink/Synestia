@@ -1,0 +1,70 @@
+{
+  "steps": {
+    "position": "Passo {current} de {total}"
+  },
+  "setup": {
+    "title": "Boas-vindas ao Synestia",
+    "intro": "Primeiro, a conta que administra esta instância.",
+    "name": "Seu nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHelp": "Pelo menos 12 caracteres.",
+    "submit": "Criar a conta",
+    "submitting": "Criando a conta",
+    "signInLink": "Entrar com a conta existente"
+  },
+  "totp": {
+    "title": "Proteja a conta com um segundo passo",
+    "intro": "Leia o QR code no seu app autenticador e digite o código de 6 números que ele mostrar.",
+    "qrLabel": "QR code para o app autenticador",
+    "manualKey": "Sem câmera? Digite esta chave no app:",
+    "code": "Código de 6 números",
+    "submit": "Confirmar e continuar",
+    "loading": "Preparando o QR code",
+    "recoveryTitle": "Guarde estes códigos de recuperação",
+    "recoveryDescription": "Cada um entra uma vez, se você perder o celular.",
+    "recoveryContinue": "Já guardei, continuar"
+  },
+  "signIn": {
+    "title": "Entrar no Synestia",
+    "email": "E-mail",
+    "password": "Senha",
+    "code": "Código do app autenticador",
+    "submit": "Entrar"
+  },
+  "targetDate": {
+    "title": "Tem uma prova marcada?",
+    "intro": "Com a data, a missão do dia e a revisão se organizam até ela. Dá para mudar depois.",
+    "date": "Data da prova",
+    "examName": "Qual prova",
+    "examNameHelp": "Por exemplo, IFRS 2027/1.",
+    "save": "Continuar",
+    "saveEdit": "Salvar",
+    "skip": "Não tenho data",
+    "remove": "Remover a data",
+    "saved": "Data salva.",
+    "removed": "Data removida.",
+    "picker": {
+      "placeholder": "Escolher data",
+      "today": "Hoje",
+      "clear": "Limpar",
+      "previous": "Mês anterior",
+      "next": "Próximo mês",
+      "todayMarker": "hoje"
+    }
+  },
+  "validation": {
+    "required": "Preencha este campo.",
+    "email": "Confira o e-mail; falta algo como voce@exemplo.com.",
+    "passwordLength": "A senha precisa de pelo menos 12 caracteres.",
+    "totpCode": "O código tem 6 números.",
+    "pastDate": "Escolha hoje ou uma data depois de hoje."
+  },
+  "errors": {
+    "setup_already_done": "Esta instância já tem uma conta. Entre com ela.",
+    "invalid_credentials": "E-mail, senha ou código não conferem.",
+    "totp_invalid": "Esse código não confere. Confira a hora do celular e tente o próximo.",
+    "rate_limited": "Muitas tentativas. Espere {seconds, plural, one {# segundo} other {# segundos}} e tente de novo.",
+    "unknown": "Não deu para concluir agora. Tente de novo em instantes."
+  }
+}

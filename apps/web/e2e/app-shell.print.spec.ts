@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
+import { profileOk } from './fixtures/onboarding/identity-fixtures';
+import { mockApi } from './support/mock-api';
 import { VIEWPORTS, expectNoAxeViolations, preparePage, savePrint } from './support/print';
 
 const { mobile, desktop } = VIEWPORTS;
+
+// A guarda de sessão do shell consulta a conta antes de abrir qualquer tela.
+test.beforeEach(async ({ page }) => {
+  await mockApi(page, { 'GET /account': { body: profileOk } });
+});
 
 test('shell-360-claro', async ({ page }) => {
   await preparePage(page, { width: mobile.width, theme: 'light' });

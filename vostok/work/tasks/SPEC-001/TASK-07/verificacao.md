@@ -7,6 +7,7 @@
 ### Verificação
 
 ```bash
+cargo test -p synestia-server --test openapi_refs
 pnpm install
 pnpm --filter @synestia/web lint
 pnpm --filter @synestia/web typecheck
@@ -15,6 +16,7 @@ pnpm --filter @synestia/web exec vitest run src/app
 pnpm --filter @synestia/web exec vitest run src/features/onboarding --reporter=verbose
 # evidência: onboarding-e2e.txt
 pnpm --filter @synestia/web exec playwright test e2e/onboarding.spec.ts
+pnpm --filter @synestia/web exec playwright test e2e/app-shell.spec.ts
 ```
 
 ### Evidências
