@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: synestia
+      POSTGRES_PASSWORD: synestia
+      POSTGRES_DB: synestia
+    volumes:
+      - synestia-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synestia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SYNESTIA_DATABASE_URL: ${SYNESTIA_DATABASE_URL:-postgres://synestia:synestia@db:5432/synestia}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - synestia-data:/var/lib/synestia
+    secrets:
+      - synestia_key
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  synestia-db:
+  synestia-data:
+
+secrets:
+  synestia_key:
+    file: ./secrets/synestia_key

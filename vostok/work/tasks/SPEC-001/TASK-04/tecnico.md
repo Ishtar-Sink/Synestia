@@ -28,3 +28,15 @@
 **Referências da spec.** "Contratos e interfaces" (variáveis, comandos e API), "Componentes afetados" (`apps/server/Cargo.toml`, `main.rs`, `http/`, `migrations/`, `Dockerfile`, `docker-compose.yml`, `.env.example`), RNF-08, RNF-09, RNF-11, RNF-13, RNF-14, RNF-15, RNF-16, decisão 14 do registro.
 
 **Arquivos em comum com a onda.** `.github/workflows/ci.yml`, que a TASK-05 também altera (Lighthouse e tamanho do pacote): as duas mexem em jobs diferentes (`rust` aqui, `web` lá), mas o Coordenador executa em sequência. `.gitignore` nasce aqui com as entradas de Rust e de Node; se a TASK-05 precisar de outra entrada, ela altera. A TASK-02 não toca em nada daqui.
+
+**O que mudou na execução.**
+- **Volta ao `index.html` com `ServeDir::fallback(ServeFile)`**, e não com `not_found_service`, que respondia 404 nas rotas do app; `spa_route_falls_back_to_index` cobre o caso, e `api_route_never_falls_back_to_index` garante que `/api/*` nunca cai no frontend.
+- **`testcontainers-modules` 0.15** em vez de 0.13: a 0.13 trazia quatro vulnerabilidades do `astral-tokio-tar`, que só entra nos testes.
+- **Exceções no `deny.toml`**, com o motivo no próprio arquivo: `RUSTSEC-2024-0436` (`paste`, macro de compilação sem manutenção, puxada pelo `utoipa-axum`) e `RUSTSEC-2026-0440` (`astral-tokio-tar`, só de teste). Nenhuma das duas tem falha conhecida; revisar quando o `utoipa-axum` e o `testcontainers` trocarem a dependência.
+- **`backup` e `restore` num único braço do `match`** (o clippy acusa `match_same_arms`), devolvendo código 2 com "ainda não implementado" e `TODO(TASK-14)`.
+- **Evidências com build separado:** a Verificação compila uma vez e as evidências rodam com `--no-build`, sem tempo-limite acima do padrão.
+
+**Pontos de atenção.**
+- A TASK-14 troca o braço de `backup`/`restore` pela implementação e remove o `TODO(TASK-14)`.
+- `SYNESTIA_SESSION_IDLE_MINUTES` está com 5 no `.env.example`; a TASK-06, que usa a variável, confirma o padrão.
+- Os testes de integração sobem um container por teste e exigem o Docker no ar.

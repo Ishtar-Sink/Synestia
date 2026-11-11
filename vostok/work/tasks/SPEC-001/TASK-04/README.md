@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-001
-- **Status:** approved
+- **Status:** done
 - **Onda:** 2
 - **Dependências:** TASK-01
 
@@ -22,13 +22,13 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 - **Tipo:** tarefa
 - **Descrição:** Crate `synestia-server` com `serve`, router, cabeçalhos de segurança, CSRF, problem+json, entrega do frontend, `/healthz`, primeira migração e Docker.
 - **Critérios de aceite:**
-  - [ ] O crate `synestia-server` compila sem warnings e os comandos `serve`, `openapi`, `backup` e `restore` existem, com `backup` e `restore` reservados para a TASK-14.
-  - [ ] Toda resposta, em `/` e em `/api/v1`, tem CSP sem inline, `frame-ancestors 'none'`, `Referrer-Policy` e `nosniff`, e o HSTS só sai com TLS.
-  - [ ] Toda alteração sem a origem do próprio app é recusada com `csrf_rejected`, e a leitura passa.
-  - [ ] Os erros saem em `application/problem+json` com `code` estável, e nenhuma rota da API cai no frontend.
-  - [ ] O relógio e a geração de ids são injetáveis, e o apoio de testes sobe um PostgreSQL real com as migrações.
-  - [ ] A imagem Docker roda sem root, o `docker-compose.yml` sobe o app com o PostgreSQL e o `/healthz` responde.
-  - [ ] O `.env.example` documenta todas as variáveis `SYNESTIA_`, e a CI audita as dependências Rust e mede a cobertura das camadas de domínio.
+  - [x] O crate `synestia-server` compila sem warnings e os comandos `serve`, `openapi`, `backup` e `restore` existem, com `backup` e `restore` reservados para a TASK-14.
+  - [x] Toda resposta, em `/` e em `/api/v1`, tem CSP sem inline, `frame-ancestors 'none'`, `Referrer-Policy` e `nosniff`, e o HSTS só sai com TLS.
+  - [x] Toda alteração sem a origem do próprio app é recusada com `csrf_rejected`, e a leitura passa.
+  - [x] Os erros saem em `application/problem+json` com `code` estável, e nenhuma rota da API cai no frontend.
+  - [x] O relógio e a geração de ids são injetáveis, e o apoio de testes sobe um PostgreSQL real com as migrações.
+  - [x] A imagem Docker roda sem root, o `docker-compose.yml` sobe o app com o PostgreSQL e o `/healthz` responde.
+  - [x] O `.env.example` documenta todas as variáveis `SYNESTIA_`, e a CI audita as dependências Rust e mede a cobertura das camadas de domínio.
 - **Rótulos:** SPEC-001, padrao
 - **Estimativa:** padrao
 - **Bloqueada por:** TASK-01

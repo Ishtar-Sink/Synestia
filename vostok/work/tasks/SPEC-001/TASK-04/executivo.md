@@ -1,3 +1,5 @@
 <!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
 
 Cria a base do servidor do Synestia: o programa que sobe a plataforma, aplica as atualizações do banco, entrega o aplicativo e protege toda resposta com os cabeçalhos de segurança e contra requisições forjadas. Inclui a imagem Docker e o arquivo de subida com o banco, prontos para o servidor pessoal. É uma tarefa de implementação padrão, de risco baixo. Destrava todos os contextos do servidor (conta, conteúdo, estudo, revisão, simulados, redação e administração) e o guia de implantação.
+
+**O que foi entregue.** O servidor sobe, aplica as atualizações do banco, entrega o aplicativo e responde no `/healthz`; a imagem Docker roda sem permissão de administrador e sobe junto com o banco pelo `docker-compose.yml`. 6 testes unitários e 13 de integração, contra um PostgreSQL real, comprovam os cabeçalhos de segurança, a proteção contra requisições forjadas, o formato dos erros e a entrega do aplicativo. Backup e restauração já existem como comandos, mas só funcionam a partir da TASK-14.
