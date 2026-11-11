@@ -5,6 +5,8 @@ on: [push, pull_request]
 jobs:
   rust:
     runs-on: ubuntu-latest
+    env:
+      SQLX_OFFLINE: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -22,6 +24,11 @@ jobs:
       - name: Testes
         if: hashFiles('apps/server/Cargo.toml') != ''
         run: cargo test --workspace
+      - uses: taiki-e/install-action@cargo-llvm-cov
+        if: hashFiles('apps/server/src/*/domain/**') != ''
+      - name: Cobertura
+        if: hashFiles('apps/server/src/*/domain/**') != ''
+        run: cargo llvm-cov --workspace --ignore-filename-regex '(/http/|/interface/|/infrastructure/|main\.rs|lib\.rs|config\.rs|telemetry\.rs|/tests/)' --fail-under-lines 80
       - name: Auditoria
         if: hashFiles('apps/server/Cargo.toml') != ''
         run: cargo deny check
@@ -43,5 +50,15 @@ jobs:
         run: pnpm typecheck
       - name: Testes
         run: pnpm test
+      - name: Build
+        run: pnpm --filter @synestia/web build
+      - name: Orçamento da primeira tela
+        run: pnpm --filter @synestia/web check:budget
+      - name: Chromium
+        run: pnpm --filter @synestia/web exec playwright install --with-deps chromium
+      - name: E2E
+        run: pnpm --filter @synestia/web test:e2e
+      - name: Lighthouse
+        run: pnpm --filter @synestia/web exec lhci autorun
       - name: Auditoria
         run: pnpm audit --audit-level high
