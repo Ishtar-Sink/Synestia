@@ -1,0 +1,63 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: var(--s1);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.name {
+  padding-inline-end: var(--s2);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Na barra lateral, o botão ocupa a largura toda, com o chevron à direita. Com a raiz do
+   MenuButton na largura da barra, o placement right-end abre o menu inteiro à direita dela. */
+.side {
+  display: flex;
+  width: 100%;
+}
+
+.sideTrigger {
+  flex: 1;
+  min-height: 48px;
+  padding: var(--s2);
+  border-radius: var(--radius-md);
+  text-align: start;
+}
+
+.sideTrigger:hover,
+.sideTrigger[aria-expanded='true'] {
+  background: var(--surface-hover);
+}
+
+.sideTrigger .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  display: inline-flex;
+  color: var(--text-muted);
+}

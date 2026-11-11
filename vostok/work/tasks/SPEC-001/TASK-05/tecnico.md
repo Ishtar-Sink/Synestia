@@ -33,3 +33,13 @@
 **Referências da spec.** RF-16, RF-17, RF-18, RF-19, RF-67, RF-68, CT-12, CT-13, CT-37, CB-16; RNF-01 a RNF-07; "Componentes afetados" (`apps/web/package.json`, `apps/web/src/app/`, `apps/web/src/i18n/pt-br/`); CA-06 e CA-18.
 
 **Arquivos em comum com a onda.** `.github/workflows/ci.yml`, também alterado pela TASK-04 (mesma onda 2, cobertura do Rust): a TASK-05 só mexe no job `web`. `package.json` e `pnpm-workspace.yaml` da raiz são lidos, não alterados. A TASK-02 (mesma onda) cria `packages/package-schema`, sem arquivo em comum.
+
+**O que foi feito na execução.**
+- **Contornos de comportamento da Vega 0.3.0**, a remover quando a Vega 0.3.1 sair (KT-003): `src/app/global.css` com `html, body { margin: 0 }`, importado em `main.tsx` depois dos estilos da Vega, porque a Vega não traz reset e a margem de 8 px afastava a `BottomNav` e o rodapé fixo da borda da tela; `className` com `padding-inline: var(--s4)` no `FocusHeader` do `FocusLayout`, que não tem padding horizontal.
+- **Menu da conta**: `placement="right-end"` na barra lateral e `bottom-end` na barra superior compacta. Na lateral, a raiz do `MenuButton` ocupa a largura toda (`.side`) e o gatilho (`.sideTrigger`) mostra avatar, nome com reticências e um `ChevronRightIcon`, com altura mínima de 48 px e fundo de hover e de `aria-expanded`. O menu abrir para cima, dentro da barra, foi testado e descartado: o padrão do ecossistema é o menu à direita da barra lateral. A Vega ainda posiciona o `right-end` a partir da raiz do `MenuButton`, e o menu começa 4 px sobre a borda da barra (borda em x = 240, menu em x = 236 a 1280 px); a correção é o item 1 do KT-003.
+- **Testes de componente sem avisos de `act`**: o `renderScreen` (`src/test/render-screen.tsx`) envolve o `render` e o `router.load()` em `await act(...)`, porque o carregamento assíncrono do TanStack Router atualizava o estado fora do `act`.
+- **Prints do menu**: o spec de prints espera o `menu` visível antes do axe e da captura; sem isso, o print às vezes saía com o menu ainda fechado.
+
+**Pontos de atenção.**
+- Quando a Vega 0.3.1 sair, remover `global.css`, o `padding-inline` do `FocusLayout` e o `className` de largura do `AccountMenu`, e refazer os prints do shell, do menu e do foco.
+- Os prints do menu dependem da posição calculada pela Vega; uma mudança no `MenuButton` muda os prints sem mudar o código do Synestia.

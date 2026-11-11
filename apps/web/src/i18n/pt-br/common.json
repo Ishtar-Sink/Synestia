@@ -1,0 +1,59 @@
+{
+  "brand": { "name": "Synestia" },
+  "nav": {
+    "today": "Hoje",
+    "study": "Estudar",
+    "review": "Revisar",
+    "mockExams": "Simulados",
+    "label": "Principal",
+    "skipToContent": "Pular para o conteúdo",
+    "openMenu": "Abrir menu"
+  },
+  "account": {
+    "menuLabel": "Menu da conta",
+    "fallbackName": "Conta",
+    "role": "Administração",
+    "settings": "Configurações",
+    "toggleTheme": "Alternar tema",
+    "signOut": "Sair"
+  },
+  "focus": {
+    "exit": "Sair",
+    "leaveTitle": "Sair sem responder?",
+    "leaveDescription": "A resposta escolhida ainda não foi enviada. O progresso dos passos anteriores fica salvo.",
+    "leaveConfirm": "Sair",
+    "leaveCancel": "Continuar aqui",
+    "position": "Posição {current} de {total}"
+  },
+  "states": {
+    "loading": "Carregando",
+    "error": {
+      "title": "Não foi possível carregar.",
+      "retry": "Tentar de novo",
+      "network": "Sem resposta do servidor. Confira a conexão e tente de novo."
+    }
+  },
+  "errors": {
+    "unknown": "Algo deu errado do nosso lado. Tente de novo em instantes.",
+    "unauthenticated": "Sua sessão terminou. Entre de novo.",
+    "totp_required": "Configure a verificação em duas etapas para continuar.",
+    "rate_limited": "Muitas tentativas. Espere um pouco e tente de novo."
+  },
+  "upcoming": {
+    "title": "Esta área chega em breve",
+    "description": "Ela entra numa das próximas partes do Synestia."
+  },
+  "footer": {
+    "version": "Synestia {version}",
+    "source": "Código-fonte desta versão",
+    "credit": "Feito com Synestia · AGPL-3.0"
+  },
+  "preview": {
+    "focusTitle": "Divisão na chave com vírgula no divisor e zero intermediário no quociente",
+    "focusBody": "Escolha uma alternativa para ver a confirmação de saída.",
+    "focusOption": "Escolher uma alternativa",
+    "focusAction": "Continuar",
+    "emptyTitle": "Nada por aqui ainda",
+    "emptyDescription": "Quando houver conteúdo importado, ele aparece nesta tela."
+  }
+}

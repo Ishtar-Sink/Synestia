@@ -13,8 +13,7 @@ pnpm --filter @synestia/web typecheck
 # evidência: web-app-unit.txt
 pnpm --filter @synestia/web exec vitest run src/app --reporter=verbose
 # evidência: entry-budget.txt
-pnpm --filter @synestia/web build
-pnpm --filter @synestia/web check:budget
+pnpm --filter @synestia/web build && pnpm --filter @synestia/web check:budget
 # evidência: app-shell-e2e.txt
 pnpm --filter @synestia/web exec playwright test e2e/app-shell.spec.ts
 # evidência: ci-web-steps.txt

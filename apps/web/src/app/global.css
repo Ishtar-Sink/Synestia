@@ -1,0 +1,6 @@
+/* Base global do app. A Vega não zera a margem do body: sem isto, a barra inferior e o
+   rodapé fixo do modo foco ficam a 8 px da borda da tela. */
+html,
+body {
+  margin: 0;
+}

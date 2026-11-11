@@ -1,0 +1,31 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.header {
+  padding-inline: var(--s4);
+}
+
+.body {
+  flex: 1;
+  padding: var(--s4);
+}
+
+.body:focus {
+  outline: none;
+}
+
+.action {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
+}
+
+.action button {
+  min-height: 48px;
+}

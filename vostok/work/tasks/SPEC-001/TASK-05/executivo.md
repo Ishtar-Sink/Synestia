@@ -1,3 +1,5 @@
 <!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
 
 Cria a base do aplicativo: a navegação entre Hoje, Estudar, Revisar e Simulados, o menu da conta, o modo foco usado nas lições, questões e simulados, os estados de carregando, vazio e erro, e o rodapé com o código-fonte. Todas as telas seguintes se apoiam nela e já nascem com o visual da Vega, acessíveis e testadas no navegador a 360 e 1280 px. É uma tarefa padrão, de risco baixo, que bloqueia todas as telas do produto e destrava o motor da conta armada e as fórmulas.
+
+**O que foi entregue.** A base está pronta e testada: 28 testes de componente e 7 de navegador passam, a primeira tela ficou dentro do orçamento de 170 KB e os 9 prints (360 e 1280 px, temas claro e escuro) passaram no axe e foram aprovados. Na conferência visual, três detalhes vieram da Vega: a margem do navegador em volta do app, o cabeçalho do modo foco colado nas bordas e o menu da conta abrindo por cima da borda da barra lateral. Os dois primeiros foram contornados no Synestia; os três foram pedidos à Vega no KT-003, para a versão 0.3.1.

@@ -1,0 +1,4 @@
+.content {
+  padding-inline: var(--s4);
+  padding-block: var(--s6);
+}
