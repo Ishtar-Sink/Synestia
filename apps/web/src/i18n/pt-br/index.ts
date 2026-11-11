@@ -5,6 +5,7 @@ import { initReactI18next } from 'react-i18next';
 /** Cada feature acrescenta a sua linha; o namespace só é baixado quando pedido. */
 export const namespaceLoaders = {
   common: () => import('./common.json'),
+  'column-arithmetic': () => import('./column-arithmetic.json'),
 } satisfies Record<string, () => Promise<{ default: Record<string, unknown> }>>;
 
 export type Namespace = keyof typeof namespaceLoaders;

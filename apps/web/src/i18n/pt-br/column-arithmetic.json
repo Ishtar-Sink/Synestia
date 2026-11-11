@@ -1,0 +1,59 @@
+{
+  "steps": {
+    "divide": {
+      "setup": "Conta armada: {dividend} dividido por {divisor}.",
+      "equalize_decimals": "Antes de dividir, igualamos as casas depois da vírgula ({places, plural, one {# casa} other {# casas}}) e tiramos as vírgulas: {dividend} ÷ {divisor} vira {new_left} ÷ {new_right}.",
+      "too_small": "{partial} é menor que {divisor}. Não cabe: juntamos o próximo algarismo.",
+      "start_with": "{partial} é maior que {divisor}. Começamos por ele.",
+      "how_many_times": "Quantas vezes o {divisor} cabe no {partial} sem passar? {divisor} × {times} = {product} cabe, e {divisor} × {next_times} = {next_product} já passa. Escrevemos {times} no resultado.",
+      "subtract": "{partial} − {product} = {remainder}. Sobra {remainder}.",
+      "bring_down": "Quem desce agora? Baixamos o {digit}. Agora temos {partial}.",
+      "zero_in_quotient": "{partial} é menor que {divisor}: escrevemos 0 no resultado antes de seguir.",
+      "decimal_point": "Acabaram os algarismos para baixar. Pomos a vírgula no resultado e acrescentamos um zero ao resto {remainder}: agora temos {partial}.",
+      "append_zero": "Acrescentamos mais um zero ao resto: agora temos {partial}.",
+      "result": "{dividend} ÷ {divisor} = {quotient}.",
+      "result_with_remainder": "{dividend} ÷ {divisor} = {quotient}, com resto {remainder}.",
+      "repeating_stop": "Paramos em {places} casas depois da vírgula: {dividend} ÷ {divisor} dá cerca de {quotient}. A conta continua, porque o resto nunca chega a zero."
+    },
+    "add": {
+      "setup": "Armamos {left} + {right}, unidade embaixo de unidade e vírgula embaixo de vírgula.",
+      "align_decimals": "Completamos com zeros para os dois terem {places} casas depois da vírgula.",
+      "column": "{top_digit} + {bottom_digit}{carry_in, plural, =0 {} other { + {carry_in} que veio}} = {sum}. Escrevemos {written}{carry_out, plural, =0 {.} other { e vai {carry_out}.}}",
+      "column_single": "{digit}{carry_in, plural, =0 {} other { + {carry_in} que veio}} = {sum}. Escrevemos {written}{carry_out, plural, =0 {.} other { e vai {carry_out}.}}",
+      "comma": "Descemos a vírgula para o resultado, embaixo das outras vírgulas.",
+      "final_carry": "Sobrou {carry} que veio: ele vai para a frente do resultado.",
+      "result": "{left} + {right} = {result}."
+    },
+    "multiply": {
+      "setup": "Armamos {left} × {right}, unidade embaixo de unidade.",
+      "ignore_commas": "Na multiplicação, esquecemos as vírgulas por enquanto: fazemos {left_digits} × {right_digits}.",
+      "digit_product": "{bottom_digit} × {top_digit}{carry_in, plural, =0 {} other { + {carry_in} que veio}} = {product}. Escrevemos {written}{carry_out, plural, =0 {.} other { e vai {carry_out}.}}",
+      "shift_row": "Próximo algarismo de baixo: a linha começa {places, plural, one {# casa} other {# casas}} para a esquerda, e escrevemos 0 no lugar vazio.",
+      "add_partials": "Agora somamos as linhas, coluna por coluna.",
+      "column": "{top_digit} + {bottom_digit}{carry_in, plural, =0 {} other { + {carry_in} que veio}} = {sum}. Escrevemos {written}{carry_out, plural, =0 {.} other { e vai {carry_out}.}}",
+      "column_single": "{digit}{carry_in, plural, =0 {} other { + {carry_in} que veio}} = {sum}. Escrevemos {written}{carry_out, plural, =0 {.} other { e vai {carry_out}.}}",
+      "comma": "Descemos a vírgula para o resultado, embaixo das outras vírgulas.",
+      "final_carry": "Sobrou {carry} que veio: ele vai para a frente do resultado.",
+      "place_comma": "{left_places, plural, one {# casa} other {# casas}} em cima e {right_places, plural, one {# casa} other {# casas}} embaixo: o resultado tem {total_places} casas depois da vírgula. Fica {result}.",
+      "result": "{left} × {right} = {result}."
+    },
+    "subtract": {
+      "setup": "Armamos {left} − {right}, unidade embaixo de unidade e vírgula embaixo de vírgula.",
+      "align_decimals": "Completamos com zeros para os dois terem {places} casas depois da vírgula.",
+      "borrow": "{digit} é menor que o de baixo: pegamos 1 emprestado do {from_digit}, que vira {from_new}, e o {digit} vira {digit_new}.",
+      "borrow_across_zeros": "O vizinho é zero e não tem o que emprestar. Vamos até o {from_digit}, que vira {from_new}; {zeros, plural, one {o zero do meio vira 9} other {os # zeros do meio viram 9}}, e a casa da conta vira {digit_new}.",
+      "column": "{top_digit} − {bottom_digit} = {difference}.",
+      "column_single": "Embaixo do {digit} não há nada: descemos o {digit}.",
+      "leading_zero": "O zero à esquerda não se escreve.",
+      "comma": "Descemos a vírgula para o resultado, embaixo das outras vírgulas.",
+      "result": "{left} − {right} = {result}."
+    }
+  },
+  "errors": {
+    "invalid_number": "Digite só números, com vírgula para as casas decimais.",
+    "too_many_digits": "Use números de até 9 algarismos.",
+    "division_by_zero": "Não dá para dividir por zero: não existe quantas vezes o zero cabe num número.",
+    "negative_result": "O primeiro número precisa ser maior ou igual ao segundo para armar a subtração.",
+    "invalid_option": "Quantidade de casas decimais inválida."
+  }
+}

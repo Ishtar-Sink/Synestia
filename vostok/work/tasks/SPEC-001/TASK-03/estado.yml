@@ -10,19 +10,22 @@ wave: 3
 covers: [RF-33, RF-34, CT-19, CT-20, CB-06, CB-07, CB-08, CB-10]
 type: historia
 labels: [SPEC-001, julgamento]
-status: approved
-content_hash: 419b69f4056c2b06609aeb397640029741944c64f093bee61f39eea920590888
+status: done
+content_hash: 1666ef4fb527acef90d724d2a59219e5f1e3fa7287d7a8ab42b1534f9a75d861
 adjustments: 0
 adjusted_at: null
 approved_at: 2026-11-10T23:41:03Z
 approved_hash: 419b69f4056c2b06609aeb397640029741944c64f093bee61f39eea920590888
 attempts: 0
-tests_result: null
-regression_result: null
-evidence_result: null
+tests_result: passed
+regression_result: passed
+evidence_result: passed
 waiting_on: []
 waiting_reason: null
 execution_hash: 02c51d0e6932a36fa5b96402627f63e7aa54fcc42eda5b25aee2acffb7ddc33c
 verification_hash: 11cb9ff4efcee82c5db40b1367601a2848baf803918cdeda823afbd7423d22e1
-criteria_hash: c1624d3d6443bd154e5cd6322b95d717ac3ab3fd49dc63be1a7a7127e202028b
-state_hash: 1ad487f9c1f7f7aca15a4278e3f1d8d638d6d7e110adcead0ba9dc09eb5f0c23
+criteria_hash: 8600cacb90de0e0b1d263cbcae16fd024406f1631eec265c3d433e89cf3638a1
+state_hash: 7be26c2812e84269cdc83b58d554b739e83192362aabe4b58b78b35f8d9bb8a9
+model: claude-opus-5-5
+executive_hash: e55d73c7c31be2a1a65289ea9e9faa9925ad430ed01ff448cfc8547d36045e93
+technical_hash: 47ab7d3304191db40a03da32edad3612843c2e75e89cc027cf5950506bcdab7b
