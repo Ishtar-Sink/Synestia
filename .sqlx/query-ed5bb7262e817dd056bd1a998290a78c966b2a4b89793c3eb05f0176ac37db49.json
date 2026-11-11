@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update auth_throttles set locked_until = $3 where scope = $1 and key_hash = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bytea",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ed5bb7262e817dd056bd1a998290a78c966b2a4b89793c3eb05f0176ac37db49"
+}

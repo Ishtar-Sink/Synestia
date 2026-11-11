@@ -26,3 +26,19 @@
 **Referências da spec.** RF-01 a RF-09, RN-01, RN-02, RN-12, RN-16, CB-01, CB-02, CT-01 a CT-07, RNF-08, RNF-16; FA-09; códigos `totp_required`, `totp_invalid`, `rate_limited` e `setup_already_done`; `SYNESTIA_SESSION_IDLE_MINUTES` e `SYNESTIA_ENCRYPTION_KEY_FILE`.
 
 **Arquivos em comum com a onda.** `apps/server/Cargo.toml`, `apps/server/src/lib.rs` e `apps/server/src/http/router.rs`, alterados também pela TASK-08 e pela TASK-14 (o `zip` entra pela TASK-06 e pela TASK-08). `apps/server/tests/support/mod.rs` só por esta tarefa. O Coordenador executa esses trechos em sequência.
+
+**O que mudou na execução.** Os 23 passos do planejamento foram executados. O histórico de ajustes da tarefa está vazio, então o planejamento não foi reescrito. Nenhuma decisão nova foi registrada na execução; valem as decisões acima.
+
+- **Alterados:** `apps/server/Cargo.toml` (+10 linhas, as dez dependências), `apps/server/src/lib.rs` (+1), `apps/server/src/http/router.rs` (+1 e -1, o `merge` em `api_routes()`) e `apps/server/tests/support/mod.rs` (+16, a chave de teste e o `pub mod identity`).
+- **Criados e ainda não rastreados:** as duas migrações, todo o `apps/server/src/identity/` (domínio, aplicação, infraestrutura e interface), os três arquivos de teste de integração, `apps/server/tests/support/identity.rs` e a pasta `.sqlx/`.
+- **Verificação:** 18 testes de regras passam (`cargo test -p synestia-server --lib identity::`). 20 testes de integração passam: 7 em `identity_setup`, 7 em `identity_sessions` e 6 em `identity_account_data`. Os 19 testes fora da identidade continuam passando na regressão.
+- **OpenAPI:** a regressão ganhou oito caminhos: `/api/v1/setup`, `/api/v1/sessions`, `/api/v1/sessions/{id}`, `/api/v1/account`, `/api/v1/account/totp`, `/api/v1/account/target-date`, `/api/v1/account/session-timeout` e `/api/v1/account/export`.
+- **Clippy:** `cargo clippy -p synestia-server --all-targets -- -D warnings` tem 0 avisos. O código de saída 1 que aparece nessa linha vem do `grep -c`, que sai com 1 quando não acha nenhuma linha.
+
+**Pontos de atenção.**
+
+- Nada foi commitado. Os arquivos novos e a pasta `.sqlx/` aparecem como não rastreados até a finalização.
+- `Cargo.toml`, `lib.rs` e `router.rs` também são alterados pela TASK-08 e pela TASK-14. O `.sqlx/` é regenerado com `cargo sqlx prepare --workspace`, e quem roda por último na onda regenera a pasta inteira.
+- Em HTTP, o cookie sai sem `Secure`. O comportamento é coberto pelo teste `session_cookie_drops_secure_only_without_tls`.
+- Não há saída guardada em `evidencias/` para o `cargo fmt --all -- --check` da Verificação, nem para o `SQLX_OFFLINE=true cargo check` do passo 18.
+- Quatro rotas foram planejadas na tarefa e não aparecem na lista de rotas da spec: `GET /api/v1/setup` (diz se o primeiro acesso é necessário), `GET /api/v1/account` (perfil), `DELETE /api/v1/account/target-date` (remove a data-alvo, RF-09) e `PUT /api/v1/account/session-timeout` (tempo de inatividade). Elas estão no OpenAPI, que é a fonte dos tipos do app.

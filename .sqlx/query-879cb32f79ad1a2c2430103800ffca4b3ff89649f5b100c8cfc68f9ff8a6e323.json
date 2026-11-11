@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update accounts set target_exam_name = $2, target_date = $3 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "879cb32f79ad1a2c2430103800ffca4b3ff89649f5b100c8cfc68f9ff8a6e323"
+}

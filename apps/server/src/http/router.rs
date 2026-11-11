@@ -14,7 +14,7 @@ use super::{csrf, health, security_headers, static_files};
 /// `.merge(crate::<contexto>::interface::routes::routes())`, com caminhos relativos a `/api/v1`.
 #[must_use]
 pub fn api_routes() -> OpenApiRouter<AppState> {
-    OpenApiRouter::new()
+    OpenApiRouter::new().merge(crate::identity::interface::routes::routes())
 }
 
 #[derive(OpenApi)]

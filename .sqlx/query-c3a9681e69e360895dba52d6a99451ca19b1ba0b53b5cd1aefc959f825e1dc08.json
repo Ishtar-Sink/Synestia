@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select s.id, s.user_agent, s.created_at, s.last_seen_at, a.session_idle_minutes\n         from sessions s join accounts a on a.id = s.account_id\n         where s.account_id = $1 and s.revoked_at is null\n         order by s.created_at desc, s.id desc",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_agent",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_seen_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "session_idle_minutes",
+        "type_info": "Int2"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c3a9681e69e360895dba52d6a99451ca19b1ba0b53b5cd1aefc959f825e1dc08"
+}

@@ -1,0 +1,94 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, name, email, password_hash, time_zone, session_idle_minutes,\n                target_exam_name, target_date, totp_secret_enc, totp_pending_secret_enc,\n                totp_confirmed_at, totp_last_step, created_at\n         from accounts where deleted_at is null and email = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "password_hash",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "time_zone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "session_idle_minutes",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 6,
+        "name": "target_exam_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "target_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 8,
+        "name": "totp_secret_enc",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 9,
+        "name": "totp_pending_secret_enc",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 10,
+        "name": "totp_confirmed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "totp_last_step",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "f366ef2bcb5b72b179bdae32eccac31f3ca02c4c0e3e055c7cf1e665b1e698ef"
+}

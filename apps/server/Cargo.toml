@@ -32,6 +32,16 @@ tower-http = { version = "0.6", features = ["fs", "trace", "set-header"] }
 clap = { version = "4", features = ["derive", "env"] }
 ipnet = "2"
 tower = { version = "0.5", features = ["util"] }
+argon2 = "0.5"
+totp-rs = { version = "5", features = ["gen_secret", "otpauth", "qr"] }
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+rand = "0.9"
+base64 = "0.22"
+time-tz = { version = "2", features = ["db"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+csv = "1"
+axum-extra = { version = "0.10", features = ["cookie"] }
 
 [dev-dependencies]
 testcontainers-modules = { version = "0.15", features = ["postgres"] }

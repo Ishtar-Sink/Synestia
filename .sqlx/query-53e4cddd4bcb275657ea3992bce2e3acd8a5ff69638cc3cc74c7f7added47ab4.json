@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from recovery_codes where account_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "53e4cddd4bcb275657ea3992bce2e3acd8a5ff69638cc3cc74c7f7added47ab4"
+}

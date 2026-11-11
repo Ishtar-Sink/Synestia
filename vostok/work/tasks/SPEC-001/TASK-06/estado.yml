@@ -10,19 +10,22 @@ wave: 3
 covers: [RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-08, RF-09, CT-01, CT-02, CT-03, CT-04, CT-05, CT-06, CT-07, CB-01, CB-02]
 type: historia
 labels: [SPEC-001, padrao]
-status: approved
-content_hash: 5fcb8c96591f6d4f799e6e82aa32c74bc28ea8b230e0d3b7f0afae5d153a12b9
+status: done
+content_hash: 94f81f31b2a2f6bb8b896a154ce4de7536e47f3735fc2d8b2a1d23be593937a8
 adjustments: 0
 adjusted_at: null
 approved_at: 2026-11-10T23:41:03Z
 approved_hash: 5fcb8c96591f6d4f799e6e82aa32c74bc28ea8b230e0d3b7f0afae5d153a12b9
 attempts: 0
-tests_result: null
-regression_result: null
-evidence_result: null
+tests_result: passed
+regression_result: passed
+evidence_result: passed
 waiting_on: []
 waiting_reason: null
 execution_hash: cf9303d2322fab40b95d693a3bd9d05a1d8208d088b6248d29c06b7cf45b259e
 verification_hash: d30444087ffebca862dd5b2444bfbfd0f14945fcfa44d873542e4d67edd3864c
-criteria_hash: 2e42769c30dda768b2599fb59bc5d66a1bc064193e4b06a0f31b3d1ddc192736
-state_hash: 8210b30643a2669c5fc43470fdab8deafbf9aff22e06260b48853b76ce194743
+criteria_hash: cdc64605031c598297e7c65672c6d4e69d58470a3101364a8ab318589ba61bfc
+state_hash: 08aa5006b6d9859e561a45d60ce41aa3b0bd4ae6dad213668de16c3fdc304bae
+model: claude-sonnet-5-5
+executive_hash: 37f3c2449da241c8580e60902875f79905a06579116e5cc17dd521997397ab91
+technical_hash: 00ee53b199047e87415e206969f222114b290d038188eeeefae9b728c7397b11

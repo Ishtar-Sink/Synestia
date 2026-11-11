@@ -1,6 +1,8 @@
 // cada binário de teste usa só parte do apoio
 #![allow(dead_code)]
 
+pub mod identity;
+
 use std::net::SocketAddr;
 use std::sync::Arc;
 
@@ -26,6 +28,13 @@ pub struct TestApp {
     pub data_dir: TempDir,
     pub web_dir: TempDir,
     _container: ContainerAsync<Postgres>,
+}
+
+impl TestApp {
+    pub fn clock_unix(&self) -> i64 {
+        use synestia_server::http::state::Clock;
+        self.clock.now().unix_timestamp()
+    }
 }
 
 pub async fn spawn_app() -> TestApp {
@@ -67,6 +76,13 @@ pub async fn spawn_app_with(customize: impl FnOnce(&mut Config)) -> TestApp {
     config.public_url.clone_from(&address);
     config.data_dir = data_dir.path().to_path_buf();
     config.web_dir = web_dir.path().to_path_buf();
+    let key_file = data_dir.path().join("test-encryption.key");
+    std::fs::write(
+        &key_file,
+        "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+    )
+    .expect("chave de teste");
+    config.encryption_key_file = key_file;
     customize(&mut config);
     let config = Arc::new(config);
 

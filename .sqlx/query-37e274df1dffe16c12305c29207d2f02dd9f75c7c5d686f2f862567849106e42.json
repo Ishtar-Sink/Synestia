@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update accounts set name = 'conta excluída', email = null, password_hash = null,\n                totp_secret_enc = null, totp_pending_secret_enc = null, totp_confirmed_at = null,\n                totp_last_step = null, target_exam_name = null, target_date = null,\n                deleted_at = $2\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "37e274df1dffe16c12305c29207d2f02dd9f75c7c5d686f2f862567849106e42"
+}

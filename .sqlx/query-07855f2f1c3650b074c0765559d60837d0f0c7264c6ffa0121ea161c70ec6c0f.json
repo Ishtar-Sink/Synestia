@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update recovery_codes set used_at = $3\n         where account_id = $1 and code_hash = $2 and used_at is null",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07855f2f1c3650b074c0765559d60837d0f0c7264c6ffa0121ea161c70ec6c0f"
+}

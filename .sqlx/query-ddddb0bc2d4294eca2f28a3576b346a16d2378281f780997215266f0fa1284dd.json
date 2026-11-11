@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into recovery_codes (id, account_id, code_hash, created_at, updated_at)\n             values ($1, $2, $3, $4, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bytea",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ddddb0bc2d4294eca2f28a3576b346a16d2378281f780997215266f0fa1284dd"
+}
