@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lesson.schema.json",
+  "title": "Lesson",
+  "type": "object",
+  "allOf": [{ "$ref": "common.schema.json#/$defs/origin" }],
+  "unevaluatedProperties": false,
+  "required": ["id", "topic", "title", "order", "blocks"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "topic": { "$ref": "common.schema.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "order": { "type": "integer", "minimum": 0 },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/step" },
+          { "$ref": "#/$defs/check" },
+          { "$ref": "#/$defs/everyday" },
+          { "$ref": "#/$defs/column_arithmetic" },
+          { "$ref": "#/$defs/formula" },
+          { "$ref": "#/$defs/pitfall" },
+          { "$ref": "#/$defs/media" },
+          { "$ref": "#/$defs/your_turn" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "enum": ["A", "B", "C", "D", "E"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "decimal": { "type": "string", "pattern": "^\\d{1,9}(,\\d{1,6})?$" },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "body"],
+      "properties": {
+        "type": { "const": "step" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "$ref": "common.schema.json#/$defs/markdown" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "options", "answer", "why"],
+      "properties": {
+        "type": { "const": "check" },
+        "prompt": { "$ref": "common.schema.json#/$defs/markdown" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/option" }
+        },
+        "answer": { "enum": ["A", "B", "C", "D", "E"] },
+        "why": { "$ref": "common.schema.json#/$defs/markdown" }
+      }
+    },
+    "everyday": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "body"],
+      "properties": {
+        "type": { "const": "everyday" },
+        "body": { "$ref": "common.schema.json#/$defs/markdown" }
+      }
+    },
+    "column_arithmetic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "operation", "left", "right"],
+      "properties": {
+        "type": { "const": "column_arithmetic" },
+        "operation": { "enum": ["divide", "multiply", "add", "subtract"] },
+        "left": { "$ref": "#/$defs/decimal" },
+        "right": { "$ref": "#/$defs/decimal" }
+      }
+    },
+    "formula": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "latex"],
+      "properties": {
+        "type": { "const": "formula" },
+        "latex": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    },
+    "pitfall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "body"],
+      "properties": {
+        "type": { "const": "pitfall" },
+        "body": { "$ref": "common.schema.json#/$defs/markdown" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "media" } },
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "kind", "src", "alt"],
+          "properties": {
+            "type": { "const": "media" },
+            "kind": { "const": "image" },
+            "src": { "type": "string", "pattern": "^media/[a-z0-9-]+\\.(webp|avif)$" },
+            "alt": { "type": "string", "minLength": 1, "maxLength": 300 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "kind", "caption", "header", "rows"],
+          "properties": {
+            "type": { "const": "media" },
+            "kind": { "const": "table" },
+            "caption": { "type": "string", "minLength": 1, "maxLength": 300 },
+            "header": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": { "type": "string" }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      ]
+    },
+    "your_turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "answer"],
+      "properties": {
+        "type": { "const": "your_turn" },
+        "prompt": { "$ref": "common.schema.json#/$defs/markdown" },
+        "answer": { "$ref": "common.schema.json#/$defs/markdown" },
+        "explanation": { "$ref": "common.schema.json#/$defs/markdown" }
+      }
+    }
+  }
+}

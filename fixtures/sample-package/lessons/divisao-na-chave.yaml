@@ -1,0 +1,39 @@
+id: divisao-na-chave
+topic: divisao
+title: Divisão na chave
+order: 0
+provenance: authored
+blocks:
+  - type: step
+    title: Monte a conta
+    body: Escreva o número que será dividido dentro da chave e o divisor do lado de fora.
+  - type: check
+    prompt: Em 287 ÷ 11, qual número fica dentro da chave?
+    options:
+      - id: A
+        text: "11"
+      - id: B
+        text: "287"
+      - id: C
+        text: "26"
+    answer: B
+    why: O dividendo, 287, fica dentro da chave. O divisor, 11, fica do lado de fora.
+  - type: everyday
+    body: Se 11 amigos dividem uma conta de R$ 287, cada um paga um pouco mais de R$ 26.
+  - type: column_arithmetic
+    operation: divide
+    left: "287"
+    right: "11"
+  - type: formula
+    latex: \frac{287}{11} = 26 + \frac{1}{11}
+    caption: O resto 1 vira a fração 1/11.
+  - type: pitfall
+    body: Não esqueça de baixar o próximo algarismo antes de dividir de novo.
+  - type: media
+    kind: image
+    src: media/tabuada-do-2.webp
+    alt: Tabuada do 2 em uma imagem pequena de exemplo
+  - type: your_turn
+    prompt: Calcule 96 ÷ 4.
+    answer: "24"
+    explanation: 4 cabe 2 vezes em 9, sobra 1; 4 cabe 4 vezes em 16.

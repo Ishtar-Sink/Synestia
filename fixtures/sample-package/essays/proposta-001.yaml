@@ -1,0 +1,10 @@
+id: proposta-001
+title: A importância de estudar com constância
+prompt: Escreva uma dissertação argumentativa sobre os efeitos de estudar um pouco todos os dias.
+support_texts:
+  - title: Texto de apoio
+    body: Estudar um pouco por dia ajuda a fixar o conteúdo e reduz a pressão perto da prova.
+    source: Synestia (autoral)
+min_lines: 18
+max_lines: 30
+provenance: authored

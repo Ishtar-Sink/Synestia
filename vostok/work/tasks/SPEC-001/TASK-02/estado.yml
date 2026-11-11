@@ -10,19 +10,22 @@ wave: 2
 covers: [RF-14, RF-15, CT-11]
 type: tarefa
 labels: [SPEC-001, padrao]
-status: approved
-content_hash: aabfefd8fd8866ddae1e475c0cf9dcc27bf01cccf0c856d9d87a5b1fcbbb8e91
+status: done
+content_hash: 532f849ca462dcc78f802e643f765f5e84870de8f1a88aca0cc8bd66d731da25
 adjustments: 0
 adjusted_at: null
 approved_at: 2026-11-10T23:41:03Z
 approved_hash: aabfefd8fd8866ddae1e475c0cf9dcc27bf01cccf0c856d9d87a5b1fcbbb8e91
 attempts: 0
-tests_result: null
-regression_result: null
-evidence_result: null
+tests_result: passed
+regression_result: passed
+evidence_result: passed
 waiting_on: []
 waiting_reason: null
 execution_hash: 89631bcb10446fa9f4f49626833fe39b1a894f1a52bb5b4b93bfa030d1b22a2d
 verification_hash: 6be80445d29b13ad68402ae7f5e6c8ce2f38f5be100f269326a4f43f61f8bd82
-criteria_hash: 952216b4c49c212cae515c6e52f9ebe0a1ab5e33723a69570c9d796f27e03652
-state_hash: ac3d24b51d87dfc55f876eb874ac5eb26be7474332696fcb7608dc2e524b891e
+criteria_hash: d454323fe8b3e77dc83994d8a4d34022d4c1b2be1792b9460dc3db064a3dc957
+state_hash: 4b110436b2afb4fca9ecaf11b1a38d29f7b0840976519f680c52978ae25b02eb
+model: sonnet
+executive_hash: f65284bd7ec7e8714b2ba6c5976ebfd9971e9f7bbc6e3cf7499159bdcbc15a26
+technical_hash: ed5814ef2e897e8bbf29fdd61cfb9199a2d78d5e81a9498f0f4012f0e587745f

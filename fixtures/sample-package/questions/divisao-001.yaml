@@ -1,0 +1,29 @@
+id: divisao-001
+topic: divisao
+statement: Uma turma de 287 alunos será dividida em grupos de 11 alunos. Quantos grupos completos se formam?
+options:
+  - id: A
+    text: "24"
+  - id: B
+    text: "25"
+  - id: C
+    text: "26"
+  - id: D
+    text: "27"
+  - id: E
+    text: "28"
+answer: C
+hints:
+  - O enunciado pede grupos completos, então o resto não forma um grupo.
+  - A conta é uma divisão de 287 por 11.
+  - 11 vezes 26 dá 286, e sobra 1.
+solution_lines:
+  - text: Divida 287 por 11.
+    why: Cada grupo tem 11 alunos, então a conta é uma divisão.
+  - text: 11 × 26 = 286.
+    why: O maior múltiplo de 11 que não passa de 287 é 286.
+  - text: Sobra 1 aluno, que não forma um grupo completo.
+    why: Por isso a resposta é 26 grupos, e não 27.
+source: Synestia (autoral)
+year: 2026
+provenance: authored

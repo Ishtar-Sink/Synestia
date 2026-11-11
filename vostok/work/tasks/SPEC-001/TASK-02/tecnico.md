@@ -17,3 +17,13 @@
 **Referências da spec.** "Contratos e interfaces" (bloco "Pacote de conteúdo" e `provenance`), "Componentes afetados" (`packages/package-schema/`, `skills/synestia-content-package/SKILL.md`, `fixtures/sample-package/`), RF-13, RF-14, RF-15, RF-43, RF-44, CT-11, CA-05, decisões 9 e 10 do registro.
 
 **Arquivos em comum com a onda.** `pnpm-lock.yaml` (gerado pelo `pnpm install` da TASK-01, fora do "Mudar" por não ser declarado por ela), alterado também pela TASK-05 ao instalar o app web: o Coordenador executa as duas em sequência ou roda `pnpm install` de novo na segunda. A TASK-04 não toca em nada daqui.
+
+**O que mudou na execução.**
+- **`$id` relativos** (`manifest.schema.json`, `question.schema.json`) em vez de URNs `urn:synestia:package-schema:v1:<tipo>`: o `json-schema-to-typescript` e o Ajv precisam resolver os `$ref` entre os arquivos de `schema/v1/`, e com URN eles não acham o arquivo. A versão continua na pasta `v1/` e no `schema_version` do manifesto, e nenhum domínio externo entrou ([project/architecture-08]).
+- **Dois arquivos fora de "Mudar":** `src/schemas.ts` (carrega e registra os oito schemas no Ajv num lugar só) e `src/validate/types.ts` (tipos do resultado da validação, separados para manter os módulos abaixo de 200 linhas, [project/code-style-10]).
+- **Tipos gerados como `type`**, não `interface` (ex.: `export type Lesson = Origin & {...}`), porque o schema compõe com `allOf` a origem comum; o uso pelo TypeScript é o mesmo.
+- **Evidência da skill:** numa sessão nova, sem o histórico da execução, a skill gerou `/tmp/pacote-fracoes` (1 tema, 1 tópico, 1 lição, 2 questões e 2 cartões), aceito pelo `synestia-validate-package` sem nenhuma correção (RF-15, CT-11).
+
+**Pontos de atenção.**
+- A TASK-08 lê os mesmos arquivos de `schema/v1/` no servidor; com os `$id` relativos, o crate `jsonschema` precisa registrar os schemas pelo nome do arquivo para resolver os `$ref`.
+- O ajuste de spec pendente sobre `max_decimal_places` no bloco `column_arithmetic`, se aprovado, muda o schema: sobe o `schema_version` e atualiza a skill na mesma tarefa ([project/development-methodology-03]).

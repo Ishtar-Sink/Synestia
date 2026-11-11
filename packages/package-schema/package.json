@@ -1,0 +1,44 @@
+{
+  "name": "@synestia/package-schema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "exports": {
+    ".": "./dist/index.js",
+    "./schema/v1/*": "./schema/v1/*"
+  },
+  "bin": {
+    "synestia-validate-package": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "gen:types": "rm -f src/generated/*.ts && json2ts -i 'schema/v1/*.schema.json' -o src/generated/ --cwd schema/v1 --no-additionalProperties && for f in src/generated/*.d.ts; do mv \"$f\" \"${f%.d.ts}.ts\"; done"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^10.14.0",
+    "json-schema-to-typescript": "^15.0.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.0.5"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 100
+  }
+}

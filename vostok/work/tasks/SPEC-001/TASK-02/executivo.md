@@ -1,3 +1,5 @@
 <!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
 
 Define o formato oficial dos pacotes de conteúdo (lições, questões, cartões, redações e simulados) e publica um validador e uma skill de IA que gera pacotes nesse formato. Com isso, o conteúdo do vestibular pode começar a ser produzido em paralelo ao app, já conferido antes de ser importado. Traz também um pacote de exemplo autoral, usado nos testes. É uma tarefa de implementação padrão, de risco baixo. Destrava o contexto de conteúdo do servidor, que importa os pacotes.
+
+**O que foi entregue.** O formato dos pacotes está publicado, com o validador e o pacote de exemplo, e 16 testes comprovam que o formato aceita o exemplo e recusa cada item com erro, dizendo onde e por quê. A skill de IA foi testada de verdade: numa sessão nova, uma IA seguiu só a skill e gerou um pacote de frações (1 lição, 2 questões e 2 cartões) que o validador aceitou de primeira. O conteúdo do vestibular já pode ser produzido assim, antes de o app importar pacotes.

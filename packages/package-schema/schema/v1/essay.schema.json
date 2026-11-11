@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "essay.schema.json",
+  "title": "Essay",
+  "type": "object",
+  "allOf": [{ "$ref": "common.schema.json#/$defs/origin" }],
+  "unevaluatedProperties": false,
+  "required": ["id", "title", "prompt", "support_texts", "min_lines", "max_lines"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "prompt": { "$ref": "common.schema.json#/$defs/markdown" },
+    "support_texts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["body"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "body": { "$ref": "common.schema.json#/$defs/markdown" },
+          "source": { "type": "string", "minLength": 1, "maxLength": 300 }
+        }
+      }
+    },
+    "min_lines": { "type": "integer", "minimum": 1 },
+    "max_lines": { "type": "integer", "minimum": 1 }
+  }
+}

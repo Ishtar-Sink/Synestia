@@ -1,0 +1,12 @@
+id: matematica-basica
+title: Matemática básica
+order: 0
+topics:
+  - id: divisao
+    title: Divisão
+    summary: Dividir é repartir em partes iguais e descobrir quantas vezes um número cabe em outro.
+    order: 0
+  - id: multiplicacao
+    title: Multiplicação
+    summary: Multiplicar é somar a mesma quantidade várias vezes.
+    order: 1

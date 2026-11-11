@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Common",
+  "description": "Definições comuns do pacote de conteúdo do Synestia (schema v1).",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "markdown": { "type": "string", "minLength": 1, "maxLength": 20000 },
+    "provenance": { "enum": ["authored", "imported", "ai_reviewed", "ai_unreviewed"] },
+    "license": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "source": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "year": { "$ref": "#/$defs/year" },
+        "license": { "$ref": "#/$defs/license" }
+      },
+      "required": ["provenance"]
+    }
+  }
+}

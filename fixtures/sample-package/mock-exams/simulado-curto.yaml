@@ -1,0 +1,11 @@
+id: simulado-curto
+title: Simulado curto de divisão
+duration_minutes: 20
+questions:
+  - question: divisao-001
+    area: matematica
+  - question: divisao-002
+    area: matematica
+area_weights:
+  matematica: 1
+provenance: authored
